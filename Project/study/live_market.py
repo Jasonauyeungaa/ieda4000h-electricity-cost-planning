@@ -1,5 +1,6 @@
 """Public AEMO observations and as-published pre-dispatch planning inputs."""
 import csv
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import hashlib
 import io
@@ -8,6 +9,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 import math
 import re
+from threading import Lock
 import urllib.request
 from zipfile import BadZipFile, ZipFile
 
@@ -17,9 +19,14 @@ NEM = dt.timezone(dt.timedelta(hours=10))
 BASE = 'https://www.nemweb.com.au/Reports/CURRENT/'
 DISPATCH = BASE + 'DispatchIS_Reports/'
 PREDISPATCH = BASE + 'Predispatch_Reports/'
+DAILY = BASE + 'Daily_Reports/'
 DISPATCH_NAME = re.compile(r'PUBLIC_DISPATCHIS_(\d{12})_\d+\.zip', re.I)
 PREDISPATCH_NAME = re.compile(r'PUBLIC_PREDISPATCH_\d{12}_(\d{14})_LEGACY\.zip', re.I)
+DAILY_NAME = re.compile(r'PUBLIC_DAILY_\d{12}_(\d{14})\.zip', re.I)
 LIVE_OUTPUTS = core.DATA / 'outputs' / 'live_market'
+DISPATCH_STEP = dt.timedelta(minutes=5)
+HISTORY_SIZE = 288
+HISTORY_LOCK = Lock()
 
 
 def write_json(path, payload):
@@ -54,40 +61,46 @@ def fetch(url):
     return raw
 
 
-def latest_report(directory, pattern, now, parser):
+def listed_reports(directory, pattern, now, parser):
     listing = fetch(directory).decode('utf-8', errors='replace')
     eligible = {}
     for match in pattern.finditer(listing):
         stamp = parser(match[1])
         if stamp <= now:
-            eligible[match[0]] = stamp
+            name = match[0]
+            eligible[stamp] = max(name, eligible.get(stamp, name))
+    return eligible
+
+
+def latest_report(directory, pattern, now, parser):
+    eligible = listed_reports(directory, pattern, now, parser)
     if not eligible:
         raise ValueError('No AEMO report was available at the current market time.')
-    name = max(eligible, key=lambda key: (eligible[key], key))
-    url = directory + name
-    return fetch(url), url, eligible[name]
+    stamp = max(eligible)
+    url = directory + eligible[stamp]
+    return fetch(url), url, stamp
 
 
-def report_rows(raw, wanted):
+def report_rows(raw, wanted, limit=25_000_000):
+    headers = {}
     try:
         with ZipFile(io.BytesIO(raw)) as archive:
             files = [file for file in archive.infolist() if file.filename.lower().endswith('.csv')]
-            if len(files) != 1 or files[0].file_size > 25_000_000:
+            if len(files) != 1 or files[0].file_size > limit:
                 raise ValueError('Unexpected AEMO report contents.')
-            text = archive.read(files[0]).decode('utf-8-sig')
+            with io.TextIOWrapper(archive.open(files[0]), encoding='utf-8-sig', newline='') as text:
+                for row in csv.reader(text):
+                    if len(row) < 5 or tuple(row[1:3]) not in wanted:
+                        continue
+                    key = tuple(row[1:4])
+                    if row[0] == 'I':
+                        headers[key] = row[4:]
+                    elif row[0] == 'D' and key in headers:
+                        record = dict(zip(headers[key], row[4:]))
+                        if record.get('REGIONID') == 'NSW1' and record.get('INTERVENTION') == '0':
+                            yield tuple(row[1:3]), record
     except (BadZipFile, UnicodeError) as error:
         raise ValueError('AEMO returned an unreadable ZIP report.') from error
-    headers = {}
-    for row in csv.reader(io.StringIO(text)):
-        if len(row) < 5 or tuple(row[1:3]) not in wanted:
-            continue
-        key = tuple(row[1:4])
-        if row[0] == 'I':
-            headers[key] = row[4:]
-        elif row[0] == 'D' and key in headers:
-            record = dict(zip(headers[key], row[4:]))
-            if record.get('REGIONID') == 'NSW1' and record.get('INTERVENTION') == '0':
-                yield tuple(row[1:3]), record
 
 
 def newest_per_time(rows, time_field, value_field, nonnegative=False):
@@ -103,16 +116,24 @@ def newest_per_time(rows, time_field, value_field, nonnegative=False):
     return {stamp: value for stamp, (_, value) in values.items()}
 
 
-def observation():
-    requested = clock()
-    raw, url, file_stamp = latest_report(DISPATCH, DISPATCH_NAME, requested,
-                                        lambda stamp: market_stamp(stamp, '%Y%m%d%H%M'))
+def dispatch_values(raw):
     price_key = ('DISPATCH', 'PRICE')
     demand_key = ('DISPATCH', 'REGIONSUM')
     rows = list(report_rows(raw, {price_key, demand_key}))
     prices = newest_per_time((row for key, row in rows if key == price_key), 'SETTLEMENTDATE', 'RRP')
     demand = newest_per_time((row for key, row in rows if key == demand_key),
                              'SETTLEMENTDATE', 'TOTALDEMAND', nonnegative=True)
+    return prices, demand
+
+
+def dispatch_stamp(stamp):
+    return market_stamp(stamp, '%Y%m%d%H%M')
+
+
+def observation():
+    requested = clock()
+    raw, url, file_stamp = latest_report(DISPATCH, DISPATCH_NAME, requested, dispatch_stamp)
+    prices, demand = dispatch_values(raw)
     matched = [stamp for stamp in prices.keys() & demand.keys() if stamp <= requested]
     if not matched:
         raise ValueError('No completed NSW1 Dispatch interval with both price and demand.')
@@ -124,6 +145,69 @@ def observation():
               'sha256': hashlib.sha256(raw).hexdigest()}
     write_json(LIVE_OUTPUTS / 'latest_dispatch.json', report)
     return report
+
+
+def daily_observations(requested):
+    raw, url, _ = latest_report(DAILY, DAILY_NAME, requested,
+                                lambda stamp: market_stamp(stamp, '%Y%m%d%H%M%S'))
+    rows = [row for _, row in report_rows(raw, {('DREGION', '')}, limit=125_000_000)]
+    prices = newest_per_time(rows, 'SETTLEMENTDATE', 'RRP')
+    demand = newest_per_time(rows, 'SETTLEMENTDATE', 'TOTALDEMAND', nonnegative=True)
+    return prices, demand, url.rsplit('/', 1)[-1]
+
+
+def recent_history():
+    """Return a five-minute grid ending at the newest published completed interval."""
+    with HISTORY_LOCK:
+        requested = clock()
+        reports = listed_reports(DISPATCH, DISPATCH_NAME, requested, dispatch_stamp)
+        if not reports:
+            raise ValueError('No completed NSW1 Dispatch reports are currently listed.')
+        latest = max(reports)
+        stamps = [latest - i * DISPATCH_STEP for i in range(HISTORY_SIZE - 1, -1, -1)]
+        cache_path = LIVE_OUTPUTS / 'recent_dispatch.json'
+        try:
+            cached = json.loads(cache_path.read_text())
+            cached = {row['interval_end']: row for row in cached['rows'] if row['price'] is not None}
+        except (FileNotFoundError, ValueError, KeyError, TypeError):
+            cached = {}
+        daily_prices, daily_demand, daily_file = {}, {}, None
+        if sum(stamp.isoformat() not in cached for stamp in stamps[:96]) > 12:
+            try:
+                daily_prices, daily_demand, daily_file = daily_observations(requested)
+            except (ValueError, TypeError, KeyError):
+                pass
+
+        def read_slot(stamp):
+            label = stamp.isoformat()
+            name = reports.get(stamp)
+            previous = cached.get(label)
+            if previous and (name is None or previous['file'] == name
+                             or previous['file'].startswith('PUBLIC_DAILY_')):
+                return previous
+            if stamp in daily_prices:
+                return {'interval_end': label, 'price': daily_prices[stamp],
+                        'demand': daily_demand.get(stamp), 'file': daily_file}
+            price = demand = None
+            if name:
+                try:
+                    prices, demands = dispatch_values(fetch(DISPATCH + name))
+                    price, demand = prices.get(stamp), demands.get(stamp)
+                except (ValueError, TypeError, KeyError):
+                    pass
+            return {'interval_end': label, 'price': price, 'demand': demand, 'file': name}
+
+        with ThreadPoolExecutor(max_workers=8) as workers:
+            rows = list(reversed(list(workers.map(read_slot, reversed(stamps)))))
+
+        complete = [row for row in rows if row['price'] is not None]
+        if not complete:
+            raise ValueError('AEMO returned no usable NSW1 observations for this window.')
+        result = {'rows': rows, 'checked_at': clock().isoformat(), 'region': 'NSW1',
+                  'latest_interval': complete[-1]['interval_end'], 'source_url': DISPATCH,
+                  'daily_source_url': DAILY}
+        write_json(cache_path, result)
+        return result
 
 
 def predispatch_export():

@@ -19,6 +19,9 @@ def validate(d):
   t=dt.datetime.fromisoformat(d[key].replace('Z','+00:00'))
   if t.tzinfo is None:raise ValueError('Provenance timestamps need explicit time zones')
  if dt.datetime.fromisoformat(d['input_cutoff'])>dt.datetime.fromisoformat(d['forecast_origin']):raise ValueError('Input cutoff cannot be after origin')
+ if d['kind']=='forward_4000f':
+  cutoff,issued,origin=(dt.datetime.fromisoformat(d[k]) for k in ('input_cutoff','generated_at','forecast_origin'))
+  if not cutoff<=issued<origin:raise ValueError('Forward predictions must be saved before the first target')
  slots=d.get('slots')
  is_live=d['kind']=='live_aemo_predispatch'
  if not isinstance(slots,list) or not (16<=len(slots)<=48 if is_live else len(slots)==48):

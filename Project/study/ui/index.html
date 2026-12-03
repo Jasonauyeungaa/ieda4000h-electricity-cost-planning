@@ -91,11 +91,11 @@
   <nav aria-label="Workbench views" class="views">
     <button type="button" data-view="forecast" aria-pressed="true" aria-controls="forecast">1 · Run</button>
     <button type="button" data-view="data" aria-pressed="false" aria-controls="data">2 · Raw data</button>
-    <button type="button" data-view="schedule" aria-pressed="false" aria-controls="schedule">3 · Results</button>
+    <button type="button" data-view="schedule" aria-pressed="false" aria-controls="schedule">3 · Schedule</button>
     <button type="button" data-view="compare" aria-pressed="false" aria-controls="compare">4 · Compare</button>
-    <button type="button" data-view="live" aria-pressed="false" aria-controls="live">Live AEMO</button>
-    <button type="button" data-view="results" aria-pressed="false" aria-controls="results">Recorded examples</button>
-    <button type="button" data-view="replay" aria-pressed="false" aria-controls="replay">Offline replay</button>
+    <button type="button" data-view="live" aria-pressed="false" aria-controls="live">5 · Live</button>
+    <button type="button" data-view="results" aria-pressed="false" aria-controls="results">6 · Recorded</button>
+    <button type="button" data-view="replay" aria-pressed="false" aria-controls="replay">7 · Replay</button>
   </nav>
 
   <section id="results" class="view" hidden>
@@ -109,9 +109,21 @@
 
   <section id="compare" class="view" hidden>
     <div class="section-head">
-      <div><h2>Favourable against adverse</h2><p>22 October, where the hedge pays, beside 17 September, where the hedge costs. Forecast prices and observed prices are kept separate throughout.</p></div>
+      <div><h2>Forecasts and scheduling costs</h2><p>See how different price forecasts affect the bill for the same GPU workload.</p></div>
     </div>
-    <h3>Which forecast gives the cheaper schedule?</h3>
+    <h3>Price prediction backtest</h3>
+    <p id="handoffBacktestMeta" class="small" role="status"></p>
+    <div id="handoffBacktestRows" class="table-area"></div>
+    <details id="handoffNoticePanel" class="appendix" hidden>
+      <summary>Price-only and notice-assisted predictions</summary>
+      <p id="handoffNoticeMeta" class="small"></p>
+      <div id="handoffNoticeRows" class="table-area"></div>
+    </details>
+    <h3 class="rule">Forward test</h3>
+    <p id="handoffForwardMeta" class="small" role="status"></p>
+    <div id="handoffForwardRows" class="table-area"></div>
+    <a href="#forecast">Run a schedule from saved predictions</a>
+    <h3 class="rule">Compare a historical case</h3>
     <p id="decisionMeta">Run a historical case to compare all five forecasting methods on one workload and tariff.</p>
     <div id="decisionRows" class="table-area"></div>
     <details class="appendix"><summary>How the evaluation works</summary>
@@ -197,15 +209,31 @@
   </section>
   <section id="live" class="view" hidden>
     <div class="section-head">
-      <div><h2>Live NSW1 market and plan</h2><p>Refresh the latest completed five-minute interval, or plan up to 24 hours with AEMO’s half-hour Pre-dispatch forecasts.</p></div>
+      <div><h2>Live NSW1 market and plan</h2><p>See the latest completed five-minute price and the past 24 hours of AEMO DispatchIS observations. Use AEMO Pre-dispatch to plan future jobs.</p></div>
     </div>
     <div class="actions">
       <button type="button" id="refreshLive">Refresh AEMO observations</button>
       <button type="button" id="planLive">Run from AEMO forecast</button>
     </div>
     <p id="liveStatus" class="small" role="status"></p>
-    <div id="liveRows" class="table-area"></div>
-    <p><a id="liveSource" target="_blank" rel="noopener noreferrer" hidden>Open the AEMO report</a></p>
+    <section id="historyPanel" hidden>
+      <h3>NSW1 wholesale price · past 24 hours</h3>
+      <div class="summary-strip" aria-label="24-hour price summary">
+        <div><span>Latest completed</span><strong id="historyLatest"></strong></div>
+        <div><span>24-hour low</span><strong id="historyLow"></strong></div>
+        <div><span>24-hour high</span><strong id="historyHigh"></strong></div>
+        <div><span>Largest 5-minute move</span><strong id="historyJump"></strong></div>
+      </div>
+      <p id="liveHistoryMeta" class="small" role="status"></p>
+      <div class="plot"><canvas id="historyCanvas" role="img" aria-label="Observed NSW1 prices for the most recent 24 hours, with gaps where AEMO reports are missing"></canvas></div>
+      <details><summary>Inspect five-minute observations</summary><div id="liveHistoryRows" class="table-area"></div></details>
+      <p><a id="historySource" target="_blank" rel="noopener noreferrer">AEMO DispatchIS</a> ·
+        <a id="historyDailySource" target="_blank" rel="noopener noreferrer">AEMO daily reports</a></p>
+    </section>
+    <p id="historyStatus" class="small" role="status"></p>
+    <details><summary>Latest report details</summary><div id="liveRows" class="table-area"></div>
+      <p><a id="liveSource" target="_blank" rel="noopener noreferrer" hidden>Open the AEMO report</a></p>
+    </details>
     <p>Live planning uses the selected workload, retail tariff and hedge terms above. This demo uses shorter job windows based on when the available forecast starts. Observed replay stays pending.</p>
   </section>
   <section id="replay" class="view" hidden>

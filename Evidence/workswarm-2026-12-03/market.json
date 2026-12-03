@@ -1,0 +1,28 @@
+{
+  "as_of": "2026-03-23T11:50:00+10:00",
+  "mode": "snapshot",
+  "region": "NSW1",
+  "observation_source": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+  "observation_count": 6,
+  "latest_observation": "2026-03-23T11:50:00+10:00",
+  "latest_age_minutes": 0.0,
+  "observation_status": "fresh",
+  "thresholds_aud_mwh": {
+    "five_minute_swing": 150.0,
+    "high_price": 300.0
+  },
+  "moves": [],
+  "high_price_intervals": [],
+  "source_items": [
+    {
+      "source": "AEMO",
+      "title": "NSW spot market suspension notice",
+      "region": "NSW1",
+      "url": "https://www.aemo.com.au/market-notices?fromdate=&marketNoticeFacets=CONSTRAINTS%2CMARKET+SUSPENSION&marketNoticeQuery=&todate=",
+      "id": "135948",
+      "published_at": "2026-03-23T11:41:01+10:00"
+    }
+  ],
+  "decision": "review_new_forecast",
+  "forecast_adjustment": "none"
+}

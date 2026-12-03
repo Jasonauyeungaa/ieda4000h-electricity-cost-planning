@@ -1,5 +1,7 @@
 # Electricity cost planning for flexible AI-computing work
 
+The [LP and market skill guide](skills/README.md) gives the Python commands and reuse examples.
+
 Run one command per case. It builds the price forecast, runs a start-early baseline, runs a
 linear-programming optimiser, verifies both plans with an independent checker, settles the
 optional hedge, and writes every result to a timestamped folder under `Data/outputs/`.
@@ -118,11 +120,58 @@ cheaper slots. Both appear in `summary.json` as `movable_energy_share_pct` and
 `predict.py` writes a new price export under `Data/imports` and a regional demand report under
 `Data/outputs`, then prints both paths. To optimise from a newly generated forecast, pass the
 printed `file` value to `optimize.py --input`. The scheduling model uses declared site and
-workload assumptions. CVXPY builds the LP and HiGHS solves it. The checker uses the returned schedule and original inputs to recompute work, power and cost.
+workload assumptions. CVXPY builds the scheduling LP and HiGHS solves it. The independent
+checker recomputes GPU-hours, power and cost from the returned schedule.
 
 To import a different price forecast, put a versioned NSW1 `electricity.forecast.v2` file under
 `Data/imports` and use its relative path. The forecast determines both plans before observed
 prices are used for replay.
+
+### Price prediction and scheduling comparison
+
+Open **Compare** for the matched 92-day scheduling backtest and the latest forward issue.
+The 12-month, three-layer price-only CNN was selected by validation MAE.
+The 18-month, two-layer CNN had the lowest held-out price MAE and the lowest aggregate
+observed replay bill on these dates. Workload, tariff, start-early rule and independent
+checks are the same for every forecast. The 15-day comparison uses the same 12-month CNN
+with a bias correction and an additional market-notice correction.
+
+The forward exports are listed under **Run → Saved forecast**. The forward windows start
+at the original issue's first target. Example job windows are offsets from that target.
+Forward AEMO observations, price errors and observed electricity bills become available as
+a comparison when the issue has all 48 matched actuals. This is a scheduled-work simulation.
+JiuwenSwarm runs the Market Monitoring and LP Scheduling agents. Python computes the schedules
+and runs the independent checker. The notice comparison uses saved features from a separate
+Ollama/Gemma classification experiment. The regular scheduling workflow uses the price-only CNN.
+
+Reproduce the comparison from the prediction study's saved results. Use a fresh report filename per run.
+
+```sh
+prediction_data="../Data/evaluation"
+.venv/bin/python -m study.forecast_handoff backtest \
+  --depth "$prediction_data/depth-study/results.json" \
+  --notices "$prediction_data/agent-study/results.json" \
+  --output ../Data/outputs/forecast-handoff/backtest.json
+
+issue=rolling_20261121T2030
+.venv/bin/python -m study.forecast_handoff forward \
+  --issue "$prediction_data/forward-study/issues/$issue.json" \
+  --outcome "$prediction_data/forward-study/outcomes/$issue.json" \
+  --imports ../Data/imports \
+  --output ../Data/outputs/forecast-handoff/forward_recheck.json
+```
+
+Omit `--outcome` to plan using only the pre-issued forecast. Capture or score the issue
+in the prediction workbench's **Forward test** first. The Compare page reads the latest forward result saved as
+`forward_*.json` and the backtest named `backtest.json`.
+
+Prediction reference: IEDA 4000F, Deep Learning for Decision Analytics. The saved imports are in `Data/evaluation`.
+
+### WorkSwarm market review and scheduling
+
+The [same-window replan example](skills/README.md#market-alert-to-checked-replan) lets the News and Market Monitoring Agent hand a timestamped review to the LP Scheduling Agent. The LP tool receives the current forecast, a candidate forecast for the same future window, and the confirmed remaining GPU jobs. It uses the existing CVXPY model and independent checker and compares both frozen LP schedules at the same candidate rate. The example uses a historical AEMO notice with synthetic price paths and GPU work.
+
+The [coursework mapping](skills/README.md#how-the-lp-uses-ieda-4000h) explains the decision variable, objective and constraints using IEDA 4000H Homework 1 and Tutorial 1 as the modelling references. The [WorkSwarm Team Skill](skills/gpu-electricity-replan-swarm/SKILL.md) gives each agent its inputs, command and evidence to record.
 
 ## Hedge example
 
@@ -137,18 +186,32 @@ Open `START_WEBAPP.command` on macOS, or run `.venv/bin/python -m study.server` 
 `Project` and visit http://127.0.0.1:8156/.
 
 Use **1 · Run** to launch the forecast and solver with stages and logs, **2 · Raw data**
-to inspect original AEMO records, **3 · Results** to see each job's run time and compare
+to inspect original AEMO records, **3 · Schedule** to see each job's run time and compare
 both schedules, and **4 · Compare** to evaluate all five forecasting methods on the
-same workload and observed prices. **Recorded examples** and **Offline replay** are
-available without AEMO connectivity.
+same workload and observed prices. **6 · Recorded** and **7 · Replay** are available
+without AEMO connectivity.
 
-**Live AEMO** fetches the latest completed NSW1 DispatchIS interval and uses the
-latest public AEMO Pre-dispatch report to make a separate plan. The app uses 8 to 24
+Open [Live AEMO](http://127.0.0.1:8156/#live) and select **Refresh AEMO observations** to
+see the latest completed NSW1 DispatchIS interval and the preceding 24-hour price path.
+The graph shows the high, low and largest change between adjacent five-minute observations.
+Expand **Inspect five-minute observations** for the original prices and reported demand.
+The interval count and market timestamps show the coverage and age of the data.
+
+**Run from AEMO forecast** uses the latest public AEMO Pre-dispatch report to make a
+separate plan. The app uses 8 to 24
 hours of continuous published prices and a short-window demo workload. The three
 default job windows are 0–4, 1–6 and 2–8 hours after the horizon starts. Earlier deadlines
 subtract two hours from the ends of those windows. The latest observation and projected
 prices are labelled separately and saved under `Data/outputs/live_market/`. The live
 screen makes on-demand requests and leaves observed costs pending.
+
+**Network scope.** Opening the app makes no outbound request. **6 · Recorded** and
+**7 · Replay** read only bundled local data and work with the network off. The single
+outbound host is **www.nemweb.com.au**, contacted only by the Live controls. The first
+24-hour refresh fetches AEMO daily and individual DispatchIS reports in batches.
+Later refreshes reuse saved intervals and fetch new or missing ones. Missing intervals
+appear as gaps. If a refresh fails, the most recent successful chart stays visible
+with a message and its original timestamp.
 
 Rebuild the historical five-model comparison with
 `.venv/bin/python -m study.evaluate_planning`. It uses the existing six test dates,
@@ -173,7 +236,9 @@ applies a CSP, and caps request bodies at 2 MB.
 | GET | `/api/market?day=` | AEMO raw and half-hour rows |
 | GET | `/api/imports` | valid forecast exports |
 | GET | `/api/planning-evaluation` | stored six-date comparison |
+| GET | `/api/forecast-handoff` | stored price prediction backtest and forward comparison |
 | GET | `/api/live/dispatch` | latest available completed NSW1 observation |
+| GET | `/api/live/history` | latest 24-hour grid of five-minute NSW1 observations |
 | POST | `/api/live/plan` | AEMO Pre-dispatch forecast and checked schedule |
 | POST | `/api/jobs` | start a run, returns a job id |
 | GET | `/api/jobs?id=` | job status, elapsed seconds, result |

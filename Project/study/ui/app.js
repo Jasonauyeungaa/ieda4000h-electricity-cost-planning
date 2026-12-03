@@ -12,6 +12,10 @@ let activeView = 'forecast';
 let fixtures = null;
 let provenanceDay = null;
 let replayLoaded = null;
+// Last successful live reading, kept so a failed refresh degrades to 'slightly old data'
+// instead of an empty panel while someone is presenting.
+let lastLive = null;
+let lastHistory = null;
 let running = false;
 let marketRequest = 0;
 
@@ -35,7 +39,14 @@ async function api(path, payload) {
     method: 'POST', headers: {'Content-Type': 'application/json', 'X-Study': '1'},
     body: JSON.stringify(payload),
   });
-  const data = await response.json();
+  // A non-JSON error body (proxy 503, HTML error page) would otherwise surface as
+  // "Unexpected token '<'", which is useless to a presenter. Name the status instead.
+  let data;
+  try {
+    data = await response.json();
+  } catch (parseError) {
+    throw new Error('Request failed with HTTP ' + response.status + '.');
+  }
   if (!response.ok) throw new Error(data.error || 'Request failed.');
   return data;
 }
@@ -203,13 +214,25 @@ function switchView(view) {
   if (current && view === 'forecast') renderForecast();
   if (current && view === 'schedule') renderSchedule();
   if (view === 'results') renderResults();
-  if (view === 'compare') { renderDecisions(); renderCompare(); renderFreshCompare(); loadEvaluation(); }
+  if (view === 'compare') {
+    renderDecisions();
+    renderCompare();
+    renderFreshCompare();
+    loadEvaluation();
+    loadForecastHandoff();
+  }
   if (view === 'data') {
     if (market?.day !== $('dataDay').value) loadMarket();
     if (provenanceDay !== $('dataDay').value) loadProvenance($('dataDay').value);
   }
   if (view === 'replay') {
     if (replayLoaded !== $('replayDay').value) loadReplay($('replayDay').value);
+  }
+  // The 30 s age tick only runs while Live is the active view. Without this branch, coming
+  // back to Live after being away would show the age frozen at the last render for up to
+  // 30 s — a narrow repeat of the stale-looks-fresh failure. Recompute on entry.
+  if (view === 'live' && lastLive) {
+    renderLive(lastLive.report, lastLive.fetchedAt, lastLive.failure);
   }
 }
 
@@ -325,6 +348,47 @@ function renderResults() {
 }
 
 let evaluationLoaded = false;
+
+async function loadForecastHandoff() {
+  try {
+    const {backtest, forward} = await api('/api/forecast-handoff');
+    if (backtest) {
+      const days = backtest.main[0].days;
+      const reference = backtest.main[0].start_early_observed_aud;
+      const headings = ['Forecast used for LP', 'Price MAE (A$/MWh)', 'LP replay bill',
+        'Saving vs start early', 'Days cheaper'];
+      const rows = (list, digits = 2) => list.map(row => [row.model, decimal(row.mae, digits),
+        aud(row.lp_observed_aud), aud(row.observed_saving_aud), row.cheaper_days + ' / ' + row.days]);
+      status('handoffBacktestMeta', `${days} matched days · 25 GPU-hours each day · start-early total ${aud(reference)}.`);
+      table('handoffBacktestRows', headings, rows(backtest.main));
+      const [, bias, notices] = backtest.notice_study;
+      status('handoffNoticeMeta',
+        `${notices.days} matched days. Adding notices to the bias-corrected CNN changed MAE by ` +
+        `${decimal(notices.mae - bias.mae, 3)} A$/MWh and the replay bill by ` +
+        `${decimal(notices.lp_observed_aud - bias.lp_observed_aud, 3)} AUD in total.`);
+      table('handoffNoticeRows', headings, rows(backtest.notice_study, 3));
+      $('handoffNoticePanel').hidden = false;
+    } else {
+      status('handoffBacktestMeta', 'No stored price prediction backtest.');
+    }
+    if (forward) {
+      const stamp = value => value.slice(0, 16).replace('T', ' ');
+      status('handoffForwardMeta',
+        `${forward.mode === 'rolling' ? 'Rolling' : 'Day-ahead'} issue saved ${stamp(forward.issued_at)} NEM. ` +
+        `${forward.observed_slots} / ${forward.required_slots} observed half-hours. ` +
+        'Bills use a simulated workload.');
+      table('handoffForwardRows', ['Forecast used for LP', 'Price MAE (A$/MWh)',
+        'Start-early budget', 'LP budget', 'LP observed replay', 'Observed saving'],
+        forward.models.map(row => [row.model, decimal(row.mae), aud(row.start_early_forecast_aud),
+          aud(row.lp_forecast_aud), aud(row.lp_observed_aud), aud(row.observed_saving_aud)]));
+    } else {
+      status('handoffForwardMeta', 'No stored forward issue.');
+    }
+  } catch (error) {
+    status('handoffBacktestMeta', error.message, true);
+  }
+}
+
 async function loadEvaluation() {
   if (evaluationLoaded) return;
   evaluationLoaded = true;
@@ -701,24 +765,127 @@ $('compareTariff').addEventListener('click', async () => {
   }
 });
 
-$('refreshLive').addEventListener('click', async () => {
-  $('refreshLive').disabled = true;
-  $('liveSource').hidden = true;
-  $('liveRows').replaceChildren();
-  status('liveStatus', 'Fetching the latest AEMO DispatchIS report…');
+// A blocked or unreachable local server rejects with the browser's raw "Failed to fetch".
+// Map it onto the same wording the server uses, and say which hop actually failed.
+function liveFailureMessage(error) {
+  const raw = String((error && error.message) || error || 'Unknown error');
+  if (/failed to fetch|networkerror|load failed|network request failed/i.test(raw)) {
+    return 'AEMO feed unavailable: the request to the local server did not complete.';
+  }
+  return raw;
+}
+
+// Age is recomputed from the report's own timestamp, so a kept reading visibly ages
+// while it sits on screen. A stale reading must never be able to look fresh.
+function liveAgeMinutes(report, fetchedAt) {
+  const then = Date.parse(report.interval_end || report.checked_at);
+  if (Number.isFinite(then)) return Math.max(0, (Date.now() - then) / 60000);
+  return Math.max(0, (Number(report.age_minutes) || 0) + (Date.now() - fetchedAt) / 60000);
+}
+
+function renderLive(report, fetchedAt, failure) {
+  let host = 'nemweb.com.au';
+  try { host = new URL(report.url).host; } catch (ignore) { /* keep the documented default */ }
+  const age = liveAgeMinutes(report, fetchedAt);
+  const clock = String(report.interval_end || report.checked_at || '').slice(11, 16) || 'unknown time';
+  table('liveRows', ['Field', 'Value'], [
+    ['Interval end (NEM)', report.interval_end],
+    ['Observed NSW1 price', aud(report.price) + '/MWh'],
+    ['Demand (MW)', decimal(report.demand, 1)],
+    ['Report label', report.report_label || '—'],
+    ['Checked at (NEM)', report.checked_at],
+    ['Age of this reading', age.toFixed(0) + ' min'],
+    ['Source host', host],
+    ['SHA-256', report.sha256],
+  ]);
+  $('liveSource').textContent = 'Open the source report on ' + host;
+  $('liveSource').href = report.url;
+  $('liveSource').hidden = false;
+  if (failure) {
+    $('liveRows').setAttribute('data-stale', '1');
+    status('liveStatus', `STALE — showing the reading from ${clock}, ${age.toFixed(0)} min old. Refresh failed: ${failure}`, true);
+  } else {
+    $('liveRows').removeAttribute('data-stale');
+    status('liveStatus', `${aud(report.price)}/MWh at ${clock} NEM · ${age <= 15 ? 'Recent' : 'Stale'} observation · ${age.toFixed(0)} min old`);
+  }
+}
+
+function renderHistory(history) {
+  const {rows, checked_at: checkedAt} = history;
+  const observations = rows.filter(row => row.price != null);
+  const prices = observations.map(row => row.price);
+  const latest = observations.at(-1);
+  const changes = rows.slice(1).flatMap((row, i) =>
+    row.price == null || rows[i].price == null ? [] : [Math.abs(row.price - rows[i].price)]);
+  const stampLabel = stamp => stamp.slice(5, 16).replace('T', ' ');
+  $('historyPanel').hidden = false;
+  $('historyLatest').textContent = aud(latest.price);
+  $('historyLow').textContent = aud(Math.min(...prices));
+  $('historyHigh').textContent = aud(Math.max(...prices));
+  $('historyJump').textContent = changes.length ? aud(Math.max(...changes)) : 'Unavailable';
+  $('liveHistoryMeta').textContent = `${observations.length}/${rows.length} intervals · Last price ${stampLabel(latest.interval_end)} · Checked ${stampLabel(checkedAt)} · NEM (UTC+10) · A$/MWh`;
+  $('historySource').href = history.source_url;
+  $('historyDailySource').href = history.daily_source_url;
+  draw('historyCanvas', rows.map(row => stampLabel(row.interval_end)),
+    [series('Observed NSW1', rows.map(row => row.price), '#237C6F')], 'A$/MWh');
+  table('liveHistoryRows', ['Interval end (NEM)', 'Price (A$/MWh)', 'Demand (MW)'],
+    rows.map(row => [row.interval_end, row.price == null ? 'Missing' : decimal(row.price),
+      row.demand == null ? 'Missing' : decimal(row.demand, 1)]));
+}
+
+async function refreshLatest() {
+  if (lastLive) {
+    status('liveStatus', 'Refreshing — the previous reading stays on screen until a new one arrives.');
+  } else {
+    $('liveSource').hidden = true;
+    $('liveRows').replaceChildren();
+    status('liveStatus', 'Fetching the latest AEMO DispatchIS report…');
+  }
   try {
     const report = await api('/api/live/dispatch');
-    status('liveStatus', `${report.fresh ? 'Recent observation' : 'Stale observation'} · ${report.age_minutes} minutes old at retrieval`);
-    table('liveRows', ['Interval end (NEM)', 'Observed NSW1 price', 'Demand (MW)', 'Checked at (NEM)'],
-      [[report.interval_end, aud(report.price) + '/MWh', decimal(report.demand, 1), report.checked_at]]);
-    $('liveSource').href = report.url;
-    $('liveSource').hidden = false;
+    lastLive = {report, fetchedAt: Date.now(), failure: null};
+    renderLive(report, lastLive.fetchedAt, null);
   } catch (error) {
-    status('liveStatus', error.message, true);
+    const message = liveFailureMessage(error);
+    if (lastLive) {
+      lastLive.failure = message;
+      renderLive(lastLive.report, lastLive.fetchedAt, message);
+    } else {
+      status('liveStatus', message, true);
+    }
+  }
+}
+
+async function refreshHistory() {
+  status('historyStatus', lastHistory ? 'Updating the 24-hour price path…' :
+    'Loading 24 hours of AEMO reports. The first refresh can take a minute.');
+  try {
+    lastHistory = await api('/api/live/history');
+    renderHistory(lastHistory);
+    status('historyStatus', '');
+  } catch (error) {
+    const message = liveFailureMessage(error);
+    status('historyStatus', lastHistory ? 'Showing the previous 24-hour snapshot. ' + message : message, true);
+  }
+}
+
+$('refreshLive').addEventListener('click', async () => {
+  $('refreshLive').disabled = true;
+  try {
+    await Promise.all([refreshLatest(), refreshHistory()]);
   } finally {
     $('refreshLive').disabled = false;
   }
 });
+
+// The age shown must keep growing while the reading sits on screen. Without this tick a
+// reading rendered as "3 min old" still claims 3 min an hour later, which is exactly the
+// way a stale reading would pass for fresh. Re-render on a timer, never on a stored age.
+setInterval(() => {
+  if (lastLive && activeView === 'live') {
+    renderLive(lastLive.report, lastLive.fetchedAt, lastLive.failure);
+  }
+}, 30000);
 
 $('planLive').addEventListener('click', async () => {
   if (running || !$('runForm').reportValidity()) return;

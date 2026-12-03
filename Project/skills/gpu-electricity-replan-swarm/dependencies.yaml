@@ -1,0 +1,18 @@
+skills:
+  - name: monitor-nsw-electricity
+    source: local
+    required: true
+    purpose: Turn a timestamped market snapshot into a forecast-review decision.
+  - name: formulate-gpu-scheduling
+    source: local
+    required: true
+    purpose: Convert confirmed site and job requirements into a checked scheduling request.
+tools:
+  - name: bash
+    source: local
+    required: true
+    purpose: Run the project's two CLI commands in the supplied working directory.
+  - name: python
+    source: local
+    required: true
+    purpose: Run the project Python environment with the CVXPY and HiGHS dependencies.

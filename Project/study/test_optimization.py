@@ -31,7 +31,8 @@ class OptimizationTests(unittest.TestCase):
   with self.assertRaises(ValueError):core.load('outputs/schedule_x.json')
  def test_cross_midnight(self):
   import datetime as dt
-  d=copy.deepcopy(self.example);start=dt.datetime.fromisoformat(d['forecast_origin'])+dt.timedelta(hours=19,minutes=30);d['forecast_origin']=d['input_cutoff']=start.isoformat()
+  d=copy.deepcopy(self.example);d['kind']='historical_replay'
+  start=dt.datetime.fromisoformat(d['forecast_origin'])+dt.timedelta(hours=19,minutes=30);d['forecast_origin']=d['input_cutoff']=start.isoformat()
   for i,r in enumerate(d['slots']):r['target_start']=(start+dt.timedelta(minutes=30*i)).isoformat();r['target_end']=(start+dt.timedelta(minutes=30*(i+1))).isoformat()
   self.file.write_text(json.dumps(d));self.assertTrue(all(x['check']['verdict']=='PASS' for x in core.solve('forecast.json')['plans']))
 

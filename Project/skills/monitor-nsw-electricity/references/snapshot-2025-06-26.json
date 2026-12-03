@@ -1,0 +1,32 @@
+{
+  "region": "NSW1",
+  "price_unit": "AUD/MWh",
+  "price_source_url": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+  "observations": [
+    {
+      "interval_end": "2025-06-26T20:40:00+10:00",
+      "price": 14488.96
+    },
+    {
+      "interval_end": "2025-06-26T20:45:00+10:00",
+      "price": 16069.28
+    },
+    {
+      "interval_end": "2025-06-26T20:50:00+10:00",
+      "price": 16142.05
+    },
+    {
+      "interval_end": "2025-06-26T20:55:00+10:00",
+      "price": 14488.96
+    },
+    {
+      "interval_end": "2025-06-26T21:00:00+10:00",
+      "price": 680.7
+    },
+    {
+      "interval_end": "2025-06-26T21:05:00+10:00",
+      "price": 499.96
+    }
+  ],
+  "events": []
+}

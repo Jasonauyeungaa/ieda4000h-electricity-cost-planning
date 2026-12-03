@@ -1,0 +1,38 @@
+{
+  "label": "October standard example",
+  "site": {
+    "it_base_load_kw": 8,
+    "incremental_kw_per_gpu": 0.45,
+    "pue": 1.25,
+    "flex_compute_capacity_gpu": 24,
+    "grid_power_cap_kw": 40
+  },
+  "jobs": [
+    {
+      "id": "batch-a",
+      "release_iso": "2026-10-22T09:00:00+10:00",
+      "deadline_iso": "2026-10-22T17:00:00+10:00",
+      "required_gpu_hours": 6,
+      "max_parallel_gpu": 4
+    },
+    {
+      "id": "batch-b",
+      "release_iso": "2026-10-22T13:00:00+10:00",
+      "deadline_iso": "2026-10-22T23:00:00+10:00",
+      "required_gpu_hours": 9,
+      "max_parallel_gpu": 6
+    },
+    {
+      "id": "nightly",
+      "release_iso": "2026-10-22T20:00:00+10:00",
+      "deadline_iso": "2026-10-23T00:00:00+10:00",
+      "required_gpu_hours": 10,
+      "max_parallel_gpu": 8
+    }
+  ],
+  "tariff": {
+    "kind": "linked",
+    "multiplier": 1.9,
+    "floor_aud_per_kwh": 0.001
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "issue": "rolling_20261121T2030",
+  "issue_sha256": "fc1a7584c2ceddfc76fcae881c671583bb3c691948d85351ea086b6737262c11",
+  "outcome_sha256": "7126b59ca594df2ba1a65b034b6cd729a62aee1fffad295512f21c0f67a52711",
+  "mode": "rolling",
+  "checkpoint": "cnn_12_0_d3",
+  "notices": 8,
+  "issued_at": "2026-11-21T20:22:46.836784+10:00",
+  "target_start": "2026-11-21T20:30:00+10:00",
+  "target_end": "2026-11-22T20:30:00+10:00",
+  "evaluated_at": "2026-12-03T09:05:56.199129+00:00",
+  "observed_slots": 48,
+  "required_slots": 48,
+  "status": "complete",
+  "models": [
+    {
+      "model": "Price-only CNN",
+      "start_early_forecast_aud": 30.737525965643,
+      "lp_forecast_aud": 30.545482919693,
+      "forecast_saving_aud": 0.1920430459500011,
+      "start_early_observed_aud": 37.083557260417,
+      "lp_observed_aud": 37.179149354167,
+      "observed_saving_aud": -0.09559209374999966,
+      "checks": [
+        "PASS",
+        "PASS"
+      ],
+      "mae": 23.476928491592407,
+      "rmse": 26.73452818194884
+    },
+    {
+      "model": "CNN + bias correction",
+      "start_early_forecast_aud": 38.896098009154,
+      "lp_forecast_aud": 38.704054963204,
+      "forecast_saving_aud": 0.1920430459500011,
+      "start_early_observed_aud": 37.083557260417,
+      "lp_observed_aud": 37.179149354167,
+      "observed_saving_aud": -0.09559209374999966,
+      "checks": [
+        "PASS",
+        "PASS"
+      ],
+      "mae": 18.15360441525777,
+      "rmse": 23.25044604917812
+    },
+    {
+      "model": "CNN + bias + notices",
+      "start_early_forecast_aud": 48.045094592811,
+      "lp_forecast_aud": 47.853051546861,
+      "forecast_saving_aud": 0.192043045949994,
+      "start_early_observed_aud": 37.083557260417,
+      "lp_observed_aud": 37.179149354167,
+      "observed_saving_aud": -0.09559209374999966,
+      "checks": [
+        "PASS",
+        "PASS"
+      ],
+      "mae": 24.83834373518629,
+      "rmse": 32.013117110417575
+    }
+  ],
+  "limits": "Price predictions were saved before the first target. 4000H schedules are simulated from these fixed prices, with job windows relative to the target start. Rolling issues have an off-midnight origin."
+}

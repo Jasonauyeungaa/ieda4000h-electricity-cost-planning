@@ -2,7 +2,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse,parse_qs
 import argparse,hashlib,json,re,threading,time,uuid
-from . import core, workbench, live_market
+from . import core, forecast_handoff, workbench, live_market
 from predict import generate
 UI=Path(__file__).parent/'ui'
 DEFAULT_PORT = 8156
@@ -62,7 +62,9 @@ class Handler(BaseHTTPRequestHandler):
   p=urlparse(self.path);q=parse_qs(p.query)
   try:
    if p.path=='/api/live/dispatch':self.reply(live_market.observation());return
+   if p.path=='/api/live/history':self.reply(live_market.recent_history());return
    if p.path=='/api/planning-evaluation':self.reply(workbench.planning_evaluation());return
+   if p.path=='/api/forecast-handoff':self.reply(forecast_handoff.comparison());return
    if p.path=='/api/health':self.reply({'workbench':WORKBENCH_ID,'solver':core.model.SOLVER});return
    if p.path=='/api/reference':self.reply(workbench.reference_case());return
    if p.path=='/api/market':self.reply(workbench.market_day(q.get('day',[''])[0]));return

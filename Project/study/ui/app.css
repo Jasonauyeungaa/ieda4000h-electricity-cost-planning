@@ -148,5 +148,10 @@ h3.rule { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 13px
 .repro-line strong { font-variant-numeric: tabular-nums; }
 .linklike { border: 0; background: none; padding: 0; color: var(--teal); text-decoration: underline; font-size: 13px; font-weight: 650; }
 
+/* A kept reading must never pass for fresh: dim it and mark it in amber. */
+#liveRows[data-stale="1"] { opacity: .8; }
+#liveRows[data-stale="1"] table { border-left: 4px solid #b4762a; }
+#liveRows[data-stale="1"] td { color: #7a5222; }
+
 .launch-help { padding-block: 42px; }
 .launch-help p { margin-top: 12px; max-width: 65ch; }
