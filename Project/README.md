@@ -165,7 +165,7 @@ Omit `--outcome` to plan using only the pre-issued forecast. Capture or score th
 in the prediction workbench's **Forward test** first. The Compare page reads the latest forward result saved as
 `forward_*.json` and the backtest named `backtest.json`.
 
-Prediction reference: IEDA 4000F, Deep Learning for Decision Analytics. The saved imports are in `Data/evaluation`.
+The saved forecast inputs for the planning evaluation are in `Data/evaluation`. The report references list the relevant course methods.
 
 ### WorkSwarm market review and scheduling
 

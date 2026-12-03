@@ -63,8 +63,7 @@ From `Project`, use a fresh destination for each re-run.
 ## Attribution
 
 - [openJiuwen JiuwenSwarm / WorkSwarm](https://github.com/openJiuwen-ai/jiuwenswarm)
-- IEDA 4000H Homework 1 and Tutorial 1 supply the modelling pattern. The saved forecast outputs
-  from IEDA 4000F are used as inputs for the scheduling evaluation.
+- IEDA 4000H Homework 1 and Tutorial 1 supply the modelling pattern. The report references list the course methods I drew on for forecasting and scheduling comparisons.
 - WorkSwarm assisted with implementation and tool execution, Codex with integration and checking,
   and Gemma via Ollama with the optional notice study.
 - [Project code license](LICENSE). AEMO and third-party libraries retain their own terms.

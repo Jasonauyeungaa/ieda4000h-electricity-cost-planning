@@ -112,7 +112,7 @@ run this additional changed-input example using the installed tool dependencies.
 .venv/bin/python - <<'PY'
 from study.core import solve
 
-result = solve('imports/forecast_05c69c53e65f349ef3fa19f9.json', out_dir='../runs/forward')
+result = solve('imports/forecast_1da7518818d11ea4309e8640.json', out_dir='../runs/forward')
 print(result['output_file'])
 for row in result['plans']:
     print(row['name'], row['check']['verdict'], row['forecast_cost'], row['actual_cost'])

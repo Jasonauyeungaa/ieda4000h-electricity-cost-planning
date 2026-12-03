@@ -53,7 +53,7 @@ def export(origin, label, prices, actual, source_sha, *, kind='historical_replay
         'interval_minutes': 30, 'forecast_origin': origin.isoformat(),
         'generated_at': issued_at or core.stamp(),
         'input_cutoff': cutoff or (origin - timedelta(minutes=15)).isoformat(),
-        'model': label, 'model_version': f'4000F-{source_sha[:12]}',
+        'model': label, 'model_version': f'price-study-{source_sha[:12]}',
         'source_sha256': source_sha, 'source_issue': source_id, 'weight_sha256': weights,
         'slots': [{'target_start': start.isoformat(),
                    'target_end': (start + SLOT).isoformat(), 'price': price}
@@ -144,7 +144,7 @@ def forward(issue_path, outcome_path=None):
         raise ValueError('Full forward observations must be collected after the target window')
     exports = [
         export(origin, label, prices, [None] * 48, digest,
-               kind='forward_4000f', issued_at=issue['issued_at'], cutoff=issue['input_cutoff'],
+               kind='forward_saved', issued_at=issue['issued_at'], cutoff=issue['input_cutoff'],
                slots=issue['slots'], source_id=issue['id'], weights=issue['checkpoint_sha256'])
         for label, prices in zip(FORWARD_MODELS, issue['forecasts'], strict=True)
     ]

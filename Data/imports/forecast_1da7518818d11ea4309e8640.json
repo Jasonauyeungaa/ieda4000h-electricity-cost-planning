@@ -1,7 +1,7 @@
 {
   "schema": "electricity.forecast.v2",
-  "export_id": "05c69c53e65f349ef3fa19f9",
-  "kind": "forward_4000f",
+  "export_id": "1da7518818d11ea4309e8640",
+  "kind": "forward_saved",
   "region": "NSW1",
   "price_unit": "AUD/MWh",
   "currency": "AUD",
@@ -10,7 +10,7 @@
   "generated_at": "2026-11-21T20:22:46.836784+10:00",
   "input_cutoff": "2026-11-21T20:22:03.839020+10:00",
   "model": "Price-only CNN",
-  "model_version": "4000F-fc1a7584c2ce",
+  "model_version": "price-study-fc1a7584c2ce",
   "source_sha256": "fc1a7584c2ceddfc76fcae881c671583bb3c691948d85351ea086b6737262c11",
   "source_issue": "rolling_20261121T2030",
   "weight_sha256": "d962324a50ec90c9755b16179b8532f80f77a20a66182bdf57d3dd2fe5bc398e",
