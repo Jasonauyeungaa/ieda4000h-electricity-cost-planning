@@ -1,0 +1,42 @@
+{
+  "project": "ieda4000h-gpu-electricity",
+  "topic": "Electricity cost planning for flexible GPU jobs in NSW",
+  "market_region": "NSW1",
+  "relevant_regions": ["NSW1", "NEM"],
+  "notice_lookback_hours": 24,
+  "thresholds_aud_mwh": {"five_minute_swing": 150, "high_price": 300},
+  "sources": {
+    "market_notices": {
+      "name": "AEMO Market Notices",
+      "url": "https://www.aemo.com.au/market-notices",
+      "feed_url": "https://nemweb.com.au/Reports/CURRENT/Market_Notice/",
+      "hosts": ["aemo.com.au", "www.aemo.com.au", "nemweb.com.au", "www.nemweb.com.au"],
+      "use": "Verify notice ID, creation time, region, effective dates and pricing changes."
+    },
+    "dispatch": {
+      "name": "AEMO Dispatch",
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/DispatchIS_Reports/",
+      "use": "Verify recent NSW1 five-minute wholesale prices."
+    },
+    "predispatch": {
+      "name": "AEMO Pre-dispatch",
+      "url": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-management-system-mms-data/pre-dispatch",
+      "use": "Source a separately issued candidate forecast for a current replan."
+    },
+    "weather": {
+      "name": "Bureau of Meteorology NSW warnings",
+      "url": "https://www.bom.gov.au/weather-and-climate/warnings-and-alerts?stateName=New+South+Wales",
+      "hosts": ["bom.gov.au", "www.bom.gov.au"],
+      "use": "Check weather context with a dated warning and location. Confirm any site impact separately."
+    }
+  },
+  "rules": {
+    "market_suspension": {"source": "market_notices", "severity": "high", "affects": ["forecast_prices"]},
+    "pricing_intervention": {"source": "market_notices", "severity": "high", "affects": ["forecast_prices"]},
+    "reserve_warning": {"source": "market_notices", "severity": "medium", "affects": ["forecast_prices"]},
+    "network_constraint": {"source": "market_notices", "severity": "medium", "affects": ["forecast_prices"]},
+    "status_update": {"source": "market_notices", "severity": "medium", "affects": ["forecast_prices"]},
+    "background": {"source": "market_notices", "severity": "low", "affects": []},
+    "weather_warning": {"source": "weather", "severity": "medium", "affects": ["site_power_context"]}
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "as_of": "2026-12-04T01:42:14.065857+10:00",
+  "mode": "live",
+  "region": "NSW1",
+  "observation_source": "https://www.nemweb.com.au/Reports/CURRENT/DispatchIS_Reports/",
+  "observation_count": 4,
+  "latest_observation": "2026-12-04T01:40:00+10:00",
+  "latest_age_minutes": 2.2344309499999997,
+  "observation_status": "fresh",
+  "thresholds_aud_mwh": {
+    "five_minute_swing": 150.0,
+    "high_price": 300.0
+  },
+  "moves": [],
+  "high_price_intervals": [],
+  "source_items": [
+    {
+      "id": "146877",
+      "title": "Cancellation - Inter-regional transfer limit variation - constraint to manage Power System Security in NSW region - 03/12/2026",
+      "source": "AEMO Market Notices",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Market_Notice/NEMITWEB1_MKTNOTICE_20261203.R146877",
+      "published_at": "2026-12-03T21:06:21+10:00",
+      "publication_time_basis": "AEMO notice creation time",
+      "available_at": "2026-12-04T01:42:04.221137+10:00",
+      "availability_basis": "recorded",
+      "regions": [
+        "NSW1"
+      ],
+      "kind": "status_update",
+      "source_confidence": "primary_source",
+      "effective_from": null,
+      "effective_to": null,
+      "effective_until_further_notice": false,
+      "severity": "medium",
+      "affects": [
+        "forecast_prices"
+      ],
+      "matching_jobs": [
+        "indexing"
+      ],
+      "reason": "relevant_context_confirm_impact",
+      "updates": []
+    },
+    {
+      "id": "146874",
+      "title": "Inter-regional transfer limit variation - constraint to manage Power System Security in NSW region - 03/12/2026",
+      "source": "AEMO Market Notices",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Market_Notice/NEMITWEB1_MKTNOTICE_20261203.R146874",
+      "published_at": "2026-12-03T18:50:33+10:00",
+      "publication_time_basis": "AEMO notice creation time",
+      "available_at": "2026-12-04T01:42:04.518276+10:00",
+      "availability_basis": "recorded",
+      "regions": [
+        "NSW1"
+      ],
+      "kind": "network_constraint",
+      "source_confidence": "primary_source",
+      "effective_from": null,
+      "effective_to": null,
+      "effective_until_further_notice": false,
+      "severity": "medium",
+      "affects": [
+        "forecast_prices"
+      ],
+      "matching_jobs": [
+        "indexing"
+      ],
+      "reason": "relevant_context_confirm_impact",
+      "updates": []
+    },
+    {
+      "id": "146872",
+      "title": "Cancellation of a Non-Credible Contingency Event: Bayswater - Mt Piper No.5A3 500kV line and Wollar - Mt Piper No.5A5 500kV line in NSW1 due to Lightning.",
+      "source": "AEMO Market Notices",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Market_Notice/NEMITWEB1_MKTNOTICE_20261203.R146872",
+      "published_at": "2026-12-03T17:24:05+10:00",
+      "publication_time_basis": "AEMO notice creation time",
+      "available_at": "2026-12-04T01:42:05.039626+10:00",
+      "availability_basis": "recorded",
+      "regions": [
+        "NSW1"
+      ],
+      "kind": "status_update",
+      "source_confidence": "primary_source",
+      "effective_from": "2026-12-03T17:24:00+10:00",
+      "effective_to": null,
+      "effective_until_further_notice": false,
+      "severity": "medium",
+      "affects": [
+        "forecast_prices"
+      ],
+      "matching_jobs": [
+        "indexing"
+      ],
+      "reason": "relevant_context_confirm_impact",
+      "updates": [
+        "146868"
+      ]
+    },
+    {
+      "id": "146868",
+      "title": "Reclassification of a Non-Credible Contingency Event: Bayswater - Mt Piper No.5A3 500kV line and Wollar - Mt Piper No.5A5 500kV line in NSW1 due to Lightning.",
+      "source": "AEMO Market Notices",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Market_Notice/NEMITWEB1_MKTNOTICE_20261203.R146868",
+      "published_at": "2026-12-03T16:20:15+10:00",
+      "publication_time_basis": "AEMO notice creation time",
+      "available_at": "2026-12-04T01:42:04.846366+10:00",
+      "availability_basis": "recorded",
+      "regions": [
+        "NSW1"
+      ],
+      "kind": "network_constraint",
+      "source_confidence": "primary_source",
+      "effective_from": null,
+      "effective_to": "2026-12-03T17:24:00+10:00",
+      "effective_until_further_notice": false,
+      "severity": "low",
+      "affects": [],
+      "matching_jobs": [],
+      "reason": "ended_before_remaining_work",
+      "updates": []
+    },
+    {
+      "id": "146841",
+      "title": "Inter-regional transfer limit variation - \tLismore No.1 132kV SVC - NSW region - 03/12/2026",
+      "source": "AEMO Market Notices",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Market_Notice/NEMITWEB1_MKTNOTICE_20261203.R146841",
+      "published_at": "2026-12-03T08:14:30+10:00",
+      "publication_time_basis": "AEMO notice creation time",
+      "available_at": "2026-12-04T01:42:07.376091+10:00",
+      "availability_basis": "recorded",
+      "regions": [
+        "NSW1"
+      ],
+      "kind": "background",
+      "source_confidence": "primary_source",
+      "effective_from": null,
+      "effective_to": null,
+      "effective_until_further_notice": false,
+      "severity": "low",
+      "affects": [],
+      "matching_jobs": [
+        "indexing"
+      ],
+      "reason": "relevant_context_confirm_impact",
+      "updates": []
+    }
+  ],
+  "decision": "verify_affected_inputs",
+  "forecast_adjustment": "none",
+  "news_triage": {
+    "schema": "project-news.review.v1",
+    "project": "ieda4000h-gpu-electricity",
+    "topic": "Electricity cost planning for flexible GPU jobs in NSW",
+    "highest_severity": "medium",
+    "price_signal": false,
+    "request_inputs": {
+      "site": {
+        "it_base_load_kw": 6,
+        "incremental_kw_per_gpu": 0.45,
+        "pue": 1.25,
+        "flex_compute_capacity_gpu": 8,
+        "grid_power_cap_kw": 11
+      },
+      "jobs": [
+        {
+          "id": "indexing",
+          "release_iso": "2026-12-04T01:00:00+10:00",
+          "deadline_iso": "2026-12-04T05:00:00+10:00",
+          "required_gpu_hours": 6,
+          "max_parallel_gpu": 3
+        }
+      ],
+      "tariff": {
+        "kind": "linked",
+        "multiplier": 1.9,
+        "floor_aud_per_kwh": 0.001
+      }
+    },
+    "remaining_job_windows": [
+      {
+        "job": "indexing",
+        "from": "2026-12-04T01:42:14.065857+10:00",
+        "to": "2026-12-04T05:00:00+10:00"
+      }
+    ],
+    "affects": [
+      "forecast_prices"
+    ],
+    "excluded_items": [
+      {
+        "id": "146887",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146886",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146885",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146884",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146883",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146882",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146881",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146880",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146879",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146878",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146876",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146875",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146873",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146871",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146870",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146869",
+        "reason": "outside_project_region"
+      },
+      {
+        "id": "146867",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146866",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146865",
+        "reason": "outside_project_region"
+      },
+      {
+        "id": "146864",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146863",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146862",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146861",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146860",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146859",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146858",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146857",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146856",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146855",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146854",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146853",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146852",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146851",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146850",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146849",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146848",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146847",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146846",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146845",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146844",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146843",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146840",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146839",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146838",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146837",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146836",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146835",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146834",
+        "reason": "region_unconfirmed"
+      },
+      {
+        "id": "146833",
+        "reason": "outside_review_cutoff"
+      },
+      {
+        "id": "146832",
+        "reason": "outside_review_cutoff"
+      },
+      {
+        "id": "146831",
+        "reason": "outside_review_cutoff"
+      }
+    ],
+    "source_coverage": {
+      "market_notices": {
+        "url": "https://nemweb.com.au/Reports/CURRENT/Market_Notice/",
+        "status": "checked",
+        "files_listed_in_date_range": 56,
+        "files_read": 56,
+        "errors": []
+      },
+      "dispatch": {
+        "url": "https://www.nemweb.com.au/Reports/CURRENT/DispatchIS_Reports/",
+        "status": "checked",
+        "intervals_read": 4,
+        "errors": []
+      },
+      "weather": {
+        "url": "https://www.bom.gov.au/weather-and-climate/warnings-and-alerts?stateName=New+South+Wales",
+        "status": "not_checked"
+      },
+      "predispatch": {
+        "url": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-management-system-mms-data/pre-dispatch",
+        "status": "not_checked"
+      }
+    }
+  }
+}

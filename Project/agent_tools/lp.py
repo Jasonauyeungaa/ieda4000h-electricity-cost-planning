@@ -15,6 +15,22 @@ JOB_FIELDS = (
 )
 
 
+def request_inputs(request):
+    """The confirmed fields used by the news handoff and by both LP runs."""
+    mode = request['tariff']['kind']
+    tariff_fields = {
+        'flat': ('rate_aud_per_kwh',),
+        'linked': ('multiplier', 'floor_aud_per_kwh'),
+    }
+    if mode not in tariff_fields:
+        raise ValueError('Tariff kind must be flat or linked')
+    return {
+        'site': {key: request['site'][key] for key in SITE_FIELDS},
+        'jobs': [{key: job[key] for key in JOB_FIELDS} for job in request['jobs']],
+        'tariff': {'kind': mode, **{key: request['tariff'][key] for key in tariff_fields[mode]}},
+    }
+
+
 def retail_rates(raw_prices, tariff):
     mode = tariff['kind']
     if mode == 'flat':
@@ -48,6 +64,62 @@ def planning_packet(forecast, request, raw_prices):
     if problems:
         raise ValueError('; '.join(problems))
     return packet
+
+
+def describe_model(packet):
+    """State the LP and expose the coefficients from the validated solver inputs."""
+    derived = schema.compute_derived(packet)
+    site = derived['site']
+    objective_terms = []
+    for (start, end, hours), rate in zip(
+        derived['intervals'], derived['rates_currency_per_kwh'], strict=True,
+    ):
+        factor = rate * hours * site['pue']
+        objective_terms.append({
+            'slot_start': start.isoformat(),
+            'slot_end': end.isoformat(),
+            'slot_hours': hours,
+            'rate_aud_per_kwh': rate,
+            'constant_aud': factor * site['it_base_load_kw'],
+            'coefficient_aud_per_active_gpu': factor * site['incremental_kw_per_gpu'],
+        })
+    subject_to = [
+        'sum_t hours[t] * x[j,t] = required_gpu_hours[j] for every job',
+        'x[j,t] = 0 outside the job release-deadline window',
+        '0 <= x[j,t] <= max_parallel_gpu[j] within the job window',
+        'sum_j x[j,t] <= site_gpu_capacity in every slot',
+    ]
+    if site['grid_power_cap_kw'] is not None:
+        subject_to.append(
+            'PUE * (base_it_kw + incremental_kw_per_gpu * sum_j x[j,t]) '
+            '<= grid_power_cap_kw in every slot'
+        )
+    return {
+        'variable': 'x[j,t], continuous nonnegative average active GPUs in each job and slot',
+        'objective': 'Minimise forecast electricity cost in AUD',
+        'objective_expression': (
+            'min sum_t rate[t] * hours[t] * PUE * '
+            '(base_it_kw + incremental_kw_per_gpu * sum_j x[j,t])'
+        ),
+        'objective_terms': objective_terms,
+        'subject_to': subject_to,
+        'site': {key: site[key] for key in SITE_FIELDS},
+        'jobs': packet['jobs'],
+        'tariff': packet['tariff']['kind'],
+    }
+
+
+def formulate(forecast, request):
+    core.validate(forecast)
+    prices = [slot['price'] for slot in forecast['slots']]
+    packet = planning_packet(forecast, request, prices)
+    return {
+        'schema': 'gpu-electricity.lp-formulation.v1',
+        'forecast_export_id': forecast['export_id'],
+        'forecast_origin': forecast['forecast_origin'],
+        'request_inputs': request_inputs(request),
+        'model': describe_model(packet),
+    }
 
 
 def evaluate(forecast, request):
@@ -97,16 +169,20 @@ def main():
     parser.add_argument('--forecast', type=Path, required=True)
     parser.add_argument('--request', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--formulate-only', action='store_true',
+                        help='Save the exact objective coefficients and constraints before solving')
     args = parser.parse_args()
     try:
-        result = evaluate(json.loads(args.forecast.read_text()), json.loads(args.request.read_text()))
+        forecast = json.loads(args.forecast.read_text())
+        request = json.loads(args.request.read_text())
+        result = (formulate if args.formulate_only else evaluate)(forecast, request)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open('x') as f:
             json.dump(result, f, indent=2, allow_nan=False)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.error(str(exc))
     print(args.output)
-    return int(result['plans']['minimum_cost']['status'] != 'feasible')
+    return 0 if args.formulate_only else int(result['plans']['minimum_cost']['status'] != 'feasible')
 
 
 if __name__ == '__main__':

@@ -169,7 +169,7 @@ The saved forecast inputs for the planning evaluation are in `Data/evaluation`. 
 
 ### WorkSwarm market review and scheduling
 
-The [same-window replan example](skills/README.md#market-alert-to-checked-replan) lets the News and Market Monitoring Agent hand a timestamped review to the LP Scheduling Agent. The LP tool receives the current forecast, a candidate forecast for the same future window, and the confirmed remaining GPU jobs. It uses the existing CVXPY model and independent checker and compares both frozen LP schedules at the same candidate rate. The example uses a historical AEMO notice with synthetic price paths and GPU work.
+The [project news workflow](skills/README.md#project-news-to-a-formulated-lp) reviews current AEMO notices and Dispatch or a dated snapshot. The News Agent records the event, severity and affected inputs. The LP Agent saves the candidate formulation, then uses the confirmed workload and both forecast issues to compare checked plans at the same candidate rates.
 
 The [coursework mapping](skills/README.md#how-the-lp-uses-ieda-4000h) explains the decision variable, objective and constraints using IEDA 4000H Homework 1 and Tutorial 1 as the modelling references. The [WorkSwarm Team Skill](skills/gpu-electricity-replan-swarm/SKILL.md) gives each agent its inputs, command and evidence to record.
 

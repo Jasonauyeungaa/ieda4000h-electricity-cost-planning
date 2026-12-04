@@ -1,0 +1,40 @@
+{
+  "schema": "project-news.fresh-run.v1",
+  "run_at_hkt": "2026-12-04T00:11:24+08:00",
+  "execution": "Self-reproduction via the three Python commands in a clean extraction of the v0.2.0 reviewer package",
+  "example_gpu_hours": 6,
+  "changed_gpu_hours": 7.5,
+  "archived_notice_id": "135948",
+  "news_severity": "high",
+  "exit_codes": {
+    "news": 0,
+    "formulation": 0,
+    "replan": 0
+  },
+  "checks": [
+    {
+      "forecast": "current",
+      "delivered_gpu_hours": 7.5,
+      "independent_checker": "PASS"
+    },
+    {
+      "forecast": "candidate",
+      "delivered_gpu_hours": 7.5,
+      "independent_checker": "PASS"
+    }
+  ],
+  "common_candidate_rate_comparison": {
+    "price_basis": "candidate forecast retail rates for both frozen LP allocations",
+    "original_schedule_aud": 34.13765625,
+    "replanned_schedule_aud": 33.41625,
+    "forecast_cost_reduction_aud": 0.72140625,
+    "original_repricing_check": "PASS"
+  },
+  "inputs_sha256": {
+    "review": "e1e115af6a945ea6a1fe1ea92b043d69ffed371a26c3b577c332f7e5c430f0a0",
+    "current": "b1acf2d3b07bba7bc884b5a3e0175102f222473d47d26ad0b2737cfc18121ce9",
+    "candidate": "f267cca92de24dca2c54fa457be43ce75ea7230216ae6ce24fff270af7295240",
+    "request": "7443ba0259cd0f97bf881e83d62d58ffa4599e513d6e2f955ce22c5826f1f0b5",
+    "formulation": "67b59b63564768e6fde2dee3519554d1f337a966f2c4976e1b72177ddcc4839b"
+  }
+}

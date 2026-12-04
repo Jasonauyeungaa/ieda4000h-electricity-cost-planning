@@ -1,0 +1,24 @@
+{
+  "label": "Fresh scoped news-to-LP example, 7.5 GPU-hours",
+  "site": {
+    "it_base_load_kw": 6,
+    "incremental_kw_per_gpu": 0.45,
+    "pue": 1.25,
+    "flex_compute_capacity_gpu": 8,
+    "grid_power_cap_kw": 11
+  },
+  "jobs": [
+    {
+      "id": "indexing",
+      "release_iso": "2026-03-23T12:00:00+10:00",
+      "deadline_iso": "2026-03-23T16:00:00+10:00",
+      "required_gpu_hours": 7.5,
+      "max_parallel_gpu": 3
+    }
+  ],
+  "tariff": {
+    "kind": "linked",
+    "multiplier": 1.9,
+    "floor_aud_per_kwh": 0.001
+  }
+}

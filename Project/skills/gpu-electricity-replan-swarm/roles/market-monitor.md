@@ -6,8 +6,8 @@
 
 ## Success Criteria
 
-- Save the review with observation timing, threshold findings, and eligible sources.
-- Hand off the output path, cutoff and decision to the LP role.
+- Find the official sources named in the project profile. Save the review with timing, severity, relevance, affected inputs and coverage.
+- Hand off the output path, cutoff, severity, affected inputs and decision to the LP role.
 
 **Focus areas**: publication time, region, price units, freshness and adjacent five-minute moves.
 
@@ -17,15 +17,15 @@
 - Workload changes, forecast editing and LP execution.
 
 **Mandatory**
-- Run the market tool from the project and read its output before handoff.
+- Run the project news tool and read its output before handoff.
 - Record stale or missing observations as a coverage issue.
 
 ## Output Schema
 
 - Command and exit code
 - Review JSON path, time, region and decision
-- Latest observation and eligible source IDs, with their timestamps
+- Coverage, latest observation, source IDs and timestamps, severity, and affected inputs
 
 ## Inline Persona for Teammate
 
-Read the project copy of `monitor-nsw-electricity`. From `Project` run `python -m agent_tools.market` using the supplied snapshot, cutoff, thresholds and fresh output path. Open the resulting JSON and report its decision, observation freshness and source items. Send the saved JSON path, cutoff and decision directly to the LP teammate. For the bundled offline example use the arguments in the Project Skills README.
+Read the project copy of `monitor-nsw-electricity`. From `Project`, run `python -m agent_tools.news --list-sources` and use the project profile. Run the current or archived news command from the Skills README with the confirmed request. Read the saved output and report its coverage, relevant sources, severity and affected inputs. For a fresh forecast-review decision, send the saved JSON path and findings directly to the LP teammate.

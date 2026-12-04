@@ -16,7 +16,7 @@ Use Python 3.12. To reproduce the offline LP, study and agent examples, run:
 cd Project
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-agent-tools.txt
-.venv/bin/python -m unittest study.test_optimization agent_tools.test_tools agent_tools.test_replan
+.venv/bin/python -m unittest study.test_optimization agent_tools.test_tools agent_tools.test_replan agent_tools.test_news
 .venv/bin/python run_case.py --input outputs/fixtures_20261114/2026-10-22_standard/forecast_7bd4a665621df0c8aab77780.json --scenario standard --hedge-strike 100
 ```
 
@@ -31,16 +31,12 @@ To open the workbench, run `python start_webapp.py` from `Project`.
 
 ## Reuse in WorkSwarm
 
-- [LP scheduling Skill](Project/skills/formulate-gpu-scheduling/SKILL.md) accepts a site and job request and a forecast.
-- [Market monitoring Skill](Project/skills/monitor-nsw-electricity/SKILL.md) checks the observation cutoff and emits a saved review.
-- [Team Skill](Project/skills/gpu-electricity-replan-swarm/SKILL.md) defines the role handoff and checks.
-- [Runnable same-window example](Project/skills/README.md#market-alert-to-checked-replan) and
-  [HW1 and Tutorial 1 code mapping](Project/skills/README.md#how-the-lp-uses-ieda-4000h).
+- The [News Skill](Project/skills/monitor-nsw-electricity/SKILL.md) selects official NSW1 sources from a project profile. It checks the event's timing, affected inputs and severity against the confirmed workload.
+- The [LP Skill](Project/skills/formulate-gpu-scheduling/SKILL.md) saves the candidate objective and constraints, then solves and independently verifies the two schedules.
+- The [v0.2.0 Team Skill](Project/skills/gpu-electricity-replan-swarm/SKILL.md) describes the two-role handoff and lists its local dependencies.
+- The [three-step example](Project/skills/README.md#project-news-to-a-formulated-lp), [Cluster prompt](Project/skills/SWARM-PROMPT.md) and [coursework mapping](Project/skills/README.md#how-the-lp-uses-ieda-4000h) provide commands and expected results.
 
-On 3 December 2026 the two roles ran the same-window example in WorkSwarm Cluster. The market
-role produced the review and the LP role created the request and ran the solver. See
-[WorkSwarm evidence](Evidence/README.md). The packaged Team Skill passed the WorkSwarm creator's
-structural validator. Its documented commands reproduce the run from an extracted source copy.
+On 3 December 2026 the two regular Skills ran in WorkSwarm Cluster. The News Agent rated AEMO notice 135948 high and passed the saved review to the LP Agent. The LP Agent saved a formulation and ran the checked replan. Both schedules delivered 6 GPU-hours. A separate clean extraction ran the same workflow with a changed 7.5 GPU-hour request. The [execution and fresh reuse records](Evidence/README.md) contain the inputs, recorded results and validation notes.
 
 ## Rebuild the evaluation
 

@@ -1,0 +1,94 @@
+{
+  "as_of": "2026-03-23T11:50:00+10:00",
+  "mode": "snapshot",
+  "region": "NSW1",
+  "observation_source": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+  "observation_count": 6,
+  "latest_observation": "2026-03-23T11:50:00+10:00",
+  "latest_age_minutes": 0.0,
+  "observation_status": "fresh",
+  "thresholds_aud_mwh": {
+    "five_minute_swing": 150.0,
+    "high_price": 300.0
+  },
+  "moves": [],
+  "high_price_intervals": [],
+  "source_items": [
+    {
+      "id": "135948",
+      "title": "NSW spot market suspension notice",
+      "source": "AEMO Market Notices",
+      "url": "https://www.aemo.com.au/market-notices?fromdate=&marketNoticeFacets=CONSTRAINTS%2CMARKET+SUSPENSION&marketNoticeQuery=&todate=",
+      "published_at": "2026-03-23T11:41:01+10:00",
+      "publication_time_basis": "source publication time",
+      "available_at": "2026-03-23T11:41:01+10:00",
+      "availability_basis": "source_publication_time",
+      "regions": [
+        "NSW1"
+      ],
+      "kind": "market_suspension",
+      "source_confidence": "primary_source",
+      "effective_from": "2026-03-23T11:45:00+10:00",
+      "effective_to": null,
+      "effective_until_further_notice": true,
+      "severity": "high",
+      "affects": [
+        "forecast_prices"
+      ],
+      "matching_jobs": [
+        "indexing"
+      ],
+      "reason": "overlaps_remaining_job_window",
+      "updates": []
+    }
+  ],
+  "decision": "review_new_forecast",
+  "forecast_adjustment": "none",
+  "news_triage": {
+    "schema": "project-news.review.v1",
+    "project": "ieda4000h-gpu-electricity",
+    "topic": "Electricity cost planning for flexible GPU jobs in NSW",
+    "highest_severity": "high",
+    "price_signal": false,
+    "request_inputs": {
+      "site": {
+        "it_base_load_kw": 6,
+        "incremental_kw_per_gpu": 0.45,
+        "pue": 1.25,
+        "flex_compute_capacity_gpu": 8,
+        "grid_power_cap_kw": 11
+      },
+      "jobs": [
+        {
+          "id": "indexing",
+          "release_iso": "2026-03-23T12:00:00+10:00",
+          "deadline_iso": "2026-03-23T16:00:00+10:00",
+          "required_gpu_hours": 7.5,
+          "max_parallel_gpu": 3
+        }
+      ],
+      "tariff": {
+        "kind": "linked",
+        "multiplier": 1.9,
+        "floor_aud_per_kwh": 0.001
+      }
+    },
+    "remaining_job_windows": [
+      {
+        "job": "indexing",
+        "from": "2026-03-23T12:00:00+10:00",
+        "to": "2026-03-23T16:00:00+10:00"
+      }
+    ],
+    "affects": [
+      "forecast_prices"
+    ],
+    "excluded_items": [],
+    "source_coverage": {
+      "snapshot": {
+        "status": "supplied_snapshot",
+        "file": "snapshot-2026-03-23.json"
+      }
+    }
+  }
+}

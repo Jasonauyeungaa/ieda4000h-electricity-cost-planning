@@ -1,0 +1,3805 @@
+{
+  "status": "checked_candidate",
+  "decision_at": "2026-03-23T11:55:00+10:00",
+  "market_review": {
+    "as_of": "2026-03-23T11:50:00+10:00",
+    "mode": "snapshot",
+    "region": "NSW1",
+    "observation_source": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+    "observation_count": 6,
+    "latest_observation": "2026-03-23T11:50:00+10:00",
+    "latest_age_minutes": 0.0,
+    "observation_status": "fresh",
+    "thresholds_aud_mwh": {
+      "five_minute_swing": 150.0,
+      "high_price": 300.0
+    },
+    "moves": [],
+    "high_price_intervals": [],
+    "source_items": [
+      {
+        "id": "135948",
+        "title": "NSW spot market suspension notice",
+        "source": "AEMO Market Notices",
+        "url": "https://www.aemo.com.au/market-notices?fromdate=&marketNoticeFacets=CONSTRAINTS%2CMARKET+SUSPENSION&marketNoticeQuery=&todate=",
+        "published_at": "2026-03-23T11:41:01+10:00",
+        "publication_time_basis": "source publication time",
+        "available_at": "2026-03-23T11:41:01+10:00",
+        "availability_basis": "source_publication_time",
+        "regions": [
+          "NSW1"
+        ],
+        "kind": "market_suspension",
+        "source_confidence": "primary_source",
+        "effective_from": "2026-03-23T11:45:00+10:00",
+        "effective_to": null,
+        "effective_until_further_notice": true,
+        "severity": "high",
+        "affects": [
+          "forecast_prices"
+        ],
+        "matching_jobs": [
+          "indexing"
+        ],
+        "reason": "overlaps_remaining_job_window",
+        "updates": []
+      }
+    ],
+    "decision": "review_new_forecast",
+    "forecast_adjustment": "none",
+    "news_triage": {
+      "schema": "project-news.review.v1",
+      "project": "ieda4000h-gpu-electricity",
+      "topic": "Electricity cost planning for flexible GPU jobs in NSW",
+      "highest_severity": "high",
+      "price_signal": false,
+      "request_inputs": {
+        "site": {
+          "it_base_load_kw": 6,
+          "incremental_kw_per_gpu": 0.45,
+          "pue": 1.25,
+          "flex_compute_capacity_gpu": 8,
+          "grid_power_cap_kw": 11
+        },
+        "jobs": [
+          {
+            "id": "indexing",
+            "release_iso": "2026-03-23T12:00:00+10:00",
+            "deadline_iso": "2026-03-23T16:00:00+10:00",
+            "required_gpu_hours": 7.5,
+            "max_parallel_gpu": 3
+          }
+        ],
+        "tariff": {
+          "kind": "linked",
+          "multiplier": 1.9,
+          "floor_aud_per_kwh": 0.001
+        }
+      },
+      "remaining_job_windows": [
+        {
+          "job": "indexing",
+          "from": "2026-03-23T12:00:00+10:00",
+          "to": "2026-03-23T16:00:00+10:00"
+        }
+      ],
+      "affects": [
+        "forecast_prices"
+      ],
+      "excluded_items": [],
+      "source_coverage": {
+        "snapshot": {
+          "status": "supplied_snapshot",
+          "file": "snapshot-2026-03-23.json"
+        }
+      }
+    }
+  },
+  "current": {
+    "label": "Fresh scoped news-to-LP example, 7.5 GPU-hours",
+    "forecast_export_id": "synthetic-march-replan-current",
+    "forecast_origin": "2026-03-23T12:00:00+10:00",
+    "tariff": {
+      "kind": "linked",
+      "multiplier": 1.9,
+      "floor_aud_per_kwh": 0.001
+    },
+    "formulation": {
+      "variable": "Average active GPUs assigned to each job in each half-hour",
+      "objective": "Minimise forecast electricity cost in AUD",
+      "constraints": [
+        "Required GPU-hours for each job",
+        "Release, deadline and per-job GPU limit",
+        "Site GPU capacity in every interval",
+        "Site grid power limit in every interval"
+      ]
+    },
+    "validated_packet": {
+      "schema_version": "1.0",
+      "synthetic": true,
+      "label": "Fresh scoped news-to-LP example, 7.5 GPU-hours",
+      "meta": {
+        "check_stale": false
+      },
+      "site": {
+        "id": "declared-site",
+        "currency": "AUD",
+        "time_zone": "+10:00",
+        "interval_minutes": 30,
+        "it_base_load_kw": 6.0,
+        "incremental_kw_per_gpu": 0.45,
+        "pue": 1.25,
+        "flex_compute_capacity_gpu": 8.0,
+        "grid_power_cap_kw": 11.0,
+        "budget": null
+      },
+      "window": {
+        "start_iso": "2026-03-23T12:00:00+10:00",
+        "end_iso": "2026-03-24T12:00:00+10:00"
+      },
+      "tariff": {
+        "kind": "dynamic",
+        "effective_date": "2026-03-23",
+        "expiry_date": "2026-03-24",
+        "table": [
+          {
+            "start": "12:00",
+            "end": "12:30",
+            "rate_aud_per_kwh": 0.076
+          },
+          {
+            "start": "12:30",
+            "end": "13:00",
+            "rate_aud_per_kwh": 0.076
+          },
+          {
+            "start": "13:00",
+            "end": "13:30",
+            "rate_aud_per_kwh": 0.076
+          },
+          {
+            "start": "13:30",
+            "end": "14:00",
+            "rate_aud_per_kwh": 0.076
+          },
+          {
+            "start": "14:00",
+            "end": "14:30",
+            "rate_aud_per_kwh": 0.22799999999999998
+          },
+          {
+            "start": "14:30",
+            "end": "15:00",
+            "rate_aud_per_kwh": 0.22799999999999998
+          },
+          {
+            "start": "15:00",
+            "end": "15:30",
+            "rate_aud_per_kwh": 0.22799999999999998
+          },
+          {
+            "start": "15:30",
+            "end": "16:00",
+            "rate_aud_per_kwh": 0.22799999999999998
+          },
+          {
+            "start": "16:00",
+            "end": "16:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "16:30",
+            "end": "17:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "17:00",
+            "end": "17:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "17:30",
+            "end": "18:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "18:00",
+            "end": "18:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "18:30",
+            "end": "19:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "19:00",
+            "end": "19:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "19:30",
+            "end": "20:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "20:00",
+            "end": "20:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "20:30",
+            "end": "21:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "21:00",
+            "end": "21:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "21:30",
+            "end": "22:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "22:00",
+            "end": "22:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "22:30",
+            "end": "23:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "23:00",
+            "end": "23:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "23:30",
+            "end": "24:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "00:00",
+            "end": "00:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "00:30",
+            "end": "01:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "01:00",
+            "end": "01:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "01:30",
+            "end": "02:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "02:00",
+            "end": "02:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "02:30",
+            "end": "03:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "03:00",
+            "end": "03:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "03:30",
+            "end": "04:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "04:00",
+            "end": "04:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "04:30",
+            "end": "05:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "05:00",
+            "end": "05:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "05:30",
+            "end": "06:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "06:00",
+            "end": "06:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "06:30",
+            "end": "07:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "07:00",
+            "end": "07:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "07:30",
+            "end": "08:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "08:00",
+            "end": "08:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "08:30",
+            "end": "09:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "09:00",
+            "end": "09:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "09:30",
+            "end": "10:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "10:00",
+            "end": "10:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "10:30",
+            "end": "11:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "11:00",
+            "end": "11:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "11:30",
+            "end": "12:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          }
+        ]
+      },
+      "jobs": [
+        {
+          "id": "indexing",
+          "release_iso": "2026-03-23T12:00:00+10:00",
+          "deadline_iso": "2026-03-23T16:00:00+10:00",
+          "required_gpu_hours": 7.5,
+          "max_parallel_gpu": 3.0
+        }
+      ]
+    },
+    "plans": {
+      "minimum_cost": {
+        "status": "feasible",
+        "solver": "CVXPY / HiGHS",
+        "forecast_bill_aud": 30.658875,
+        "observed_replay_bill_aud": null,
+        "verification": {
+          "verdict": "PASS",
+          "per_job": {
+            "indexing": {
+              "done_gpu_hours": 7.5,
+              "required_gpu_hours": 7.5,
+              "window_hours": 4.0
+            }
+          },
+          "summary": {
+            "total_gpu_hours": 7.5,
+            "total_grid_energy_kwh": 184.21875,
+            "total_cost_currency": 30.658875,
+            "budget_headroom_currency": null
+          }
+        },
+        "schedule": [
+          {
+            "interval_index": 0,
+            "start_iso": "2026-03-23T12:00:00+10:00",
+            "end_iso": "2026-03-23T12:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.076,
+            "cost_currency": 0.349125
+          },
+          {
+            "interval_index": 1,
+            "start_iso": "2026-03-23T12:30:00+10:00",
+            "end_iso": "2026-03-23T13:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.076,
+            "cost_currency": 0.349125
+          },
+          {
+            "interval_index": 2,
+            "start_iso": "2026-03-23T13:00:00+10:00",
+            "end_iso": "2026-03-23T13:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.076,
+            "cost_currency": 0.349125
+          },
+          {
+            "interval_index": 3,
+            "start_iso": "2026-03-23T13:30:00+10:00",
+            "end_iso": "2026-03-23T14:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.076,
+            "cost_currency": 0.349125
+          },
+          {
+            "interval_index": 4,
+            "start_iso": "2026-03-23T14:00:00+10:00",
+            "end_iso": "2026-03-23T14:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 0.0
+            },
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.22799999999999998,
+            "cost_currency": 0.855
+          },
+          {
+            "interval_index": 5,
+            "start_iso": "2026-03-23T14:30:00+10:00",
+            "end_iso": "2026-03-23T15:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 0.0
+            },
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.22799999999999998,
+            "cost_currency": 0.855
+          },
+          {
+            "interval_index": 6,
+            "start_iso": "2026-03-23T15:00:00+10:00",
+            "end_iso": "2026-03-23T15:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 0.0
+            },
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.22799999999999998,
+            "cost_currency": 0.855
+          },
+          {
+            "interval_index": 7,
+            "start_iso": "2026-03-23T15:30:00+10:00",
+            "end_iso": "2026-03-23T16:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.22799999999999998,
+            "cost_currency": 1.047375
+          },
+          {
+            "interval_index": 8,
+            "start_iso": "2026-03-23T16:00:00+10:00",
+            "end_iso": "2026-03-23T16:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 9,
+            "start_iso": "2026-03-23T16:30:00+10:00",
+            "end_iso": "2026-03-23T17:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 10,
+            "start_iso": "2026-03-23T17:00:00+10:00",
+            "end_iso": "2026-03-23T17:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 11,
+            "start_iso": "2026-03-23T17:30:00+10:00",
+            "end_iso": "2026-03-23T18:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 12,
+            "start_iso": "2026-03-23T18:00:00+10:00",
+            "end_iso": "2026-03-23T18:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 13,
+            "start_iso": "2026-03-23T18:30:00+10:00",
+            "end_iso": "2026-03-23T19:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 14,
+            "start_iso": "2026-03-23T19:00:00+10:00",
+            "end_iso": "2026-03-23T19:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 15,
+            "start_iso": "2026-03-23T19:30:00+10:00",
+            "end_iso": "2026-03-23T20:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 16,
+            "start_iso": "2026-03-23T20:00:00+10:00",
+            "end_iso": "2026-03-23T20:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 17,
+            "start_iso": "2026-03-23T20:30:00+10:00",
+            "end_iso": "2026-03-23T21:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 18,
+            "start_iso": "2026-03-23T21:00:00+10:00",
+            "end_iso": "2026-03-23T21:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 19,
+            "start_iso": "2026-03-23T21:30:00+10:00",
+            "end_iso": "2026-03-23T22:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 20,
+            "start_iso": "2026-03-23T22:00:00+10:00",
+            "end_iso": "2026-03-23T22:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 21,
+            "start_iso": "2026-03-23T22:30:00+10:00",
+            "end_iso": "2026-03-23T23:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 22,
+            "start_iso": "2026-03-23T23:00:00+10:00",
+            "end_iso": "2026-03-23T23:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 23,
+            "start_iso": "2026-03-23T23:30:00+10:00",
+            "end_iso": "2026-03-24T00:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 24,
+            "start_iso": "2026-03-24T00:00:00+10:00",
+            "end_iso": "2026-03-24T00:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 25,
+            "start_iso": "2026-03-24T00:30:00+10:00",
+            "end_iso": "2026-03-24T01:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 26,
+            "start_iso": "2026-03-24T01:00:00+10:00",
+            "end_iso": "2026-03-24T01:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 27,
+            "start_iso": "2026-03-24T01:30:00+10:00",
+            "end_iso": "2026-03-24T02:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 28,
+            "start_iso": "2026-03-24T02:00:00+10:00",
+            "end_iso": "2026-03-24T02:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 29,
+            "start_iso": "2026-03-24T02:30:00+10:00",
+            "end_iso": "2026-03-24T03:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 30,
+            "start_iso": "2026-03-24T03:00:00+10:00",
+            "end_iso": "2026-03-24T03:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 31,
+            "start_iso": "2026-03-24T03:30:00+10:00",
+            "end_iso": "2026-03-24T04:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 32,
+            "start_iso": "2026-03-24T04:00:00+10:00",
+            "end_iso": "2026-03-24T04:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 33,
+            "start_iso": "2026-03-24T04:30:00+10:00",
+            "end_iso": "2026-03-24T05:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 34,
+            "start_iso": "2026-03-24T05:00:00+10:00",
+            "end_iso": "2026-03-24T05:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 35,
+            "start_iso": "2026-03-24T05:30:00+10:00",
+            "end_iso": "2026-03-24T06:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 36,
+            "start_iso": "2026-03-24T06:00:00+10:00",
+            "end_iso": "2026-03-24T06:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 37,
+            "start_iso": "2026-03-24T06:30:00+10:00",
+            "end_iso": "2026-03-24T07:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 38,
+            "start_iso": "2026-03-24T07:00:00+10:00",
+            "end_iso": "2026-03-24T07:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 39,
+            "start_iso": "2026-03-24T07:30:00+10:00",
+            "end_iso": "2026-03-24T08:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 40,
+            "start_iso": "2026-03-24T08:00:00+10:00",
+            "end_iso": "2026-03-24T08:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 41,
+            "start_iso": "2026-03-24T08:30:00+10:00",
+            "end_iso": "2026-03-24T09:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 42,
+            "start_iso": "2026-03-24T09:00:00+10:00",
+            "end_iso": "2026-03-24T09:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 43,
+            "start_iso": "2026-03-24T09:30:00+10:00",
+            "end_iso": "2026-03-24T10:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 44,
+            "start_iso": "2026-03-24T10:00:00+10:00",
+            "end_iso": "2026-03-24T10:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 45,
+            "start_iso": "2026-03-24T10:30:00+10:00",
+            "end_iso": "2026-03-24T11:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 46,
+            "start_iso": "2026-03-24T11:00:00+10:00",
+            "end_iso": "2026-03-24T11:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 47,
+            "start_iso": "2026-03-24T11:30:00+10:00",
+            "end_iso": "2026-03-24T12:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          }
+        ]
+      },
+      "start_early": {
+        "status": "feasible",
+        "solver": "greedy (work-conserving, tie=earliest deadline then job id)",
+        "forecast_bill_aud": 30.658875,
+        "observed_replay_bill_aud": null,
+        "verification": {
+          "verdict": "PASS",
+          "per_job": {
+            "indexing": {
+              "done_gpu_hours": 7.5,
+              "required_gpu_hours": 7.5,
+              "window_hours": 4.0
+            }
+          },
+          "summary": {
+            "total_gpu_hours": 7.5,
+            "total_grid_energy_kwh": 184.21875,
+            "total_cost_currency": 30.658875,
+            "budget_headroom_currency": null
+          }
+        },
+        "schedule": [
+          {
+            "interval_index": 0,
+            "start_iso": "2026-03-23T12:00:00+10:00",
+            "end_iso": "2026-03-23T12:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.076,
+            "cost_currency": 0.349125
+          },
+          {
+            "interval_index": 1,
+            "start_iso": "2026-03-23T12:30:00+10:00",
+            "end_iso": "2026-03-23T13:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.076,
+            "cost_currency": 0.349125
+          },
+          {
+            "interval_index": 2,
+            "start_iso": "2026-03-23T13:00:00+10:00",
+            "end_iso": "2026-03-23T13:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.076,
+            "cost_currency": 0.349125
+          },
+          {
+            "interval_index": 3,
+            "start_iso": "2026-03-23T13:30:00+10:00",
+            "end_iso": "2026-03-23T14:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.076,
+            "cost_currency": 0.349125
+          },
+          {
+            "interval_index": 4,
+            "start_iso": "2026-03-23T14:00:00+10:00",
+            "end_iso": "2026-03-23T14:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.22799999999999998,
+            "cost_currency": 1.047375
+          },
+          {
+            "interval_index": 5,
+            "start_iso": "2026-03-23T14:30:00+10:00",
+            "end_iso": "2026-03-23T15:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.22799999999999998,
+            "cost_currency": 0.855
+          },
+          {
+            "interval_index": 6,
+            "start_iso": "2026-03-23T15:00:00+10:00",
+            "end_iso": "2026-03-23T15:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.22799999999999998,
+            "cost_currency": 0.855
+          },
+          {
+            "interval_index": 7,
+            "start_iso": "2026-03-23T15:30:00+10:00",
+            "end_iso": "2026-03-23T16:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.22799999999999998,
+            "cost_currency": 0.855
+          },
+          {
+            "interval_index": 8,
+            "start_iso": "2026-03-23T16:00:00+10:00",
+            "end_iso": "2026-03-23T16:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 9,
+            "start_iso": "2026-03-23T16:30:00+10:00",
+            "end_iso": "2026-03-23T17:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 10,
+            "start_iso": "2026-03-23T17:00:00+10:00",
+            "end_iso": "2026-03-23T17:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 11,
+            "start_iso": "2026-03-23T17:30:00+10:00",
+            "end_iso": "2026-03-23T18:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 12,
+            "start_iso": "2026-03-23T18:00:00+10:00",
+            "end_iso": "2026-03-23T18:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 13,
+            "start_iso": "2026-03-23T18:30:00+10:00",
+            "end_iso": "2026-03-23T19:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 14,
+            "start_iso": "2026-03-23T19:00:00+10:00",
+            "end_iso": "2026-03-23T19:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 15,
+            "start_iso": "2026-03-23T19:30:00+10:00",
+            "end_iso": "2026-03-23T20:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 16,
+            "start_iso": "2026-03-23T20:00:00+10:00",
+            "end_iso": "2026-03-23T20:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 17,
+            "start_iso": "2026-03-23T20:30:00+10:00",
+            "end_iso": "2026-03-23T21:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 18,
+            "start_iso": "2026-03-23T21:00:00+10:00",
+            "end_iso": "2026-03-23T21:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 19,
+            "start_iso": "2026-03-23T21:30:00+10:00",
+            "end_iso": "2026-03-23T22:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 20,
+            "start_iso": "2026-03-23T22:00:00+10:00",
+            "end_iso": "2026-03-23T22:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 21,
+            "start_iso": "2026-03-23T22:30:00+10:00",
+            "end_iso": "2026-03-23T23:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 22,
+            "start_iso": "2026-03-23T23:00:00+10:00",
+            "end_iso": "2026-03-23T23:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 23,
+            "start_iso": "2026-03-23T23:30:00+10:00",
+            "end_iso": "2026-03-24T00:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 24,
+            "start_iso": "2026-03-24T00:00:00+10:00",
+            "end_iso": "2026-03-24T00:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 25,
+            "start_iso": "2026-03-24T00:30:00+10:00",
+            "end_iso": "2026-03-24T01:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 26,
+            "start_iso": "2026-03-24T01:00:00+10:00",
+            "end_iso": "2026-03-24T01:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 27,
+            "start_iso": "2026-03-24T01:30:00+10:00",
+            "end_iso": "2026-03-24T02:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 28,
+            "start_iso": "2026-03-24T02:00:00+10:00",
+            "end_iso": "2026-03-24T02:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 29,
+            "start_iso": "2026-03-24T02:30:00+10:00",
+            "end_iso": "2026-03-24T03:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 30,
+            "start_iso": "2026-03-24T03:00:00+10:00",
+            "end_iso": "2026-03-24T03:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 31,
+            "start_iso": "2026-03-24T03:30:00+10:00",
+            "end_iso": "2026-03-24T04:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 32,
+            "start_iso": "2026-03-24T04:00:00+10:00",
+            "end_iso": "2026-03-24T04:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 33,
+            "start_iso": "2026-03-24T04:30:00+10:00",
+            "end_iso": "2026-03-24T05:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 34,
+            "start_iso": "2026-03-24T05:00:00+10:00",
+            "end_iso": "2026-03-24T05:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 35,
+            "start_iso": "2026-03-24T05:30:00+10:00",
+            "end_iso": "2026-03-24T06:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 36,
+            "start_iso": "2026-03-24T06:00:00+10:00",
+            "end_iso": "2026-03-24T06:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 37,
+            "start_iso": "2026-03-24T06:30:00+10:00",
+            "end_iso": "2026-03-24T07:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 38,
+            "start_iso": "2026-03-24T07:00:00+10:00",
+            "end_iso": "2026-03-24T07:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 39,
+            "start_iso": "2026-03-24T07:30:00+10:00",
+            "end_iso": "2026-03-24T08:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 40,
+            "start_iso": "2026-03-24T08:00:00+10:00",
+            "end_iso": "2026-03-24T08:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 41,
+            "start_iso": "2026-03-24T08:30:00+10:00",
+            "end_iso": "2026-03-24T09:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 42,
+            "start_iso": "2026-03-24T09:00:00+10:00",
+            "end_iso": "2026-03-24T09:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 43,
+            "start_iso": "2026-03-24T09:30:00+10:00",
+            "end_iso": "2026-03-24T10:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 44,
+            "start_iso": "2026-03-24T10:00:00+10:00",
+            "end_iso": "2026-03-24T10:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 45,
+            "start_iso": "2026-03-24T10:30:00+10:00",
+            "end_iso": "2026-03-24T11:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 46,
+            "start_iso": "2026-03-24T11:00:00+10:00",
+            "end_iso": "2026-03-24T11:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 47,
+            "start_iso": "2026-03-24T11:30:00+10:00",
+            "end_iso": "2026-03-24T12:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          }
+        ]
+      }
+    },
+    "replay_saving_aud": null
+  },
+  "candidate": {
+    "label": "Fresh scoped news-to-LP example, 7.5 GPU-hours",
+    "forecast_export_id": "synthetic-march-replan-candidate",
+    "forecast_origin": "2026-03-23T12:00:00+10:00",
+    "tariff": {
+      "kind": "linked",
+      "multiplier": 1.9,
+      "floor_aud_per_kwh": 0.001
+    },
+    "formulation": {
+      "variable": "Average active GPUs assigned to each job in each half-hour",
+      "objective": "Minimise forecast electricity cost in AUD",
+      "constraints": [
+        "Required GPU-hours for each job",
+        "Release, deadline and per-job GPU limit",
+        "Site GPU capacity in every interval",
+        "Site grid power limit in every interval"
+      ]
+    },
+    "validated_packet": {
+      "schema_version": "1.0",
+      "synthetic": true,
+      "label": "Fresh scoped news-to-LP example, 7.5 GPU-hours",
+      "meta": {
+        "check_stale": false
+      },
+      "site": {
+        "id": "declared-site",
+        "currency": "AUD",
+        "time_zone": "+10:00",
+        "interval_minutes": 30,
+        "it_base_load_kw": 6.0,
+        "incremental_kw_per_gpu": 0.45,
+        "pue": 1.25,
+        "flex_compute_capacity_gpu": 8.0,
+        "grid_power_cap_kw": 11.0,
+        "budget": null
+      },
+      "window": {
+        "start_iso": "2026-03-23T12:00:00+10:00",
+        "end_iso": "2026-03-24T12:00:00+10:00"
+      },
+      "tariff": {
+        "kind": "dynamic",
+        "effective_date": "2026-03-23",
+        "expiry_date": "2026-03-24",
+        "table": [
+          {
+            "start": "12:00",
+            "end": "12:30",
+            "rate_aud_per_kwh": 0.38
+          },
+          {
+            "start": "12:30",
+            "end": "13:00",
+            "rate_aud_per_kwh": 0.38
+          },
+          {
+            "start": "13:00",
+            "end": "13:30",
+            "rate_aud_per_kwh": 0.38
+          },
+          {
+            "start": "13:30",
+            "end": "14:00",
+            "rate_aud_per_kwh": 0.38
+          },
+          {
+            "start": "14:00",
+            "end": "14:30",
+            "rate_aud_per_kwh": 0.095
+          },
+          {
+            "start": "14:30",
+            "end": "15:00",
+            "rate_aud_per_kwh": 0.095
+          },
+          {
+            "start": "15:00",
+            "end": "15:30",
+            "rate_aud_per_kwh": 0.095
+          },
+          {
+            "start": "15:30",
+            "end": "16:00",
+            "rate_aud_per_kwh": 0.095
+          },
+          {
+            "start": "16:00",
+            "end": "16:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "16:30",
+            "end": "17:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "17:00",
+            "end": "17:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "17:30",
+            "end": "18:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "18:00",
+            "end": "18:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "18:30",
+            "end": "19:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "19:00",
+            "end": "19:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "19:30",
+            "end": "20:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "20:00",
+            "end": "20:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "20:30",
+            "end": "21:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "21:00",
+            "end": "21:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "21:30",
+            "end": "22:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "22:00",
+            "end": "22:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "22:30",
+            "end": "23:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "23:00",
+            "end": "23:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "23:30",
+            "end": "24:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "00:00",
+            "end": "00:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "00:30",
+            "end": "01:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "01:00",
+            "end": "01:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "01:30",
+            "end": "02:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "02:00",
+            "end": "02:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "02:30",
+            "end": "03:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "03:00",
+            "end": "03:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "03:30",
+            "end": "04:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "04:00",
+            "end": "04:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "04:30",
+            "end": "05:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "05:00",
+            "end": "05:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "05:30",
+            "end": "06:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "06:00",
+            "end": "06:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "06:30",
+            "end": "07:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "07:00",
+            "end": "07:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "07:30",
+            "end": "08:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "08:00",
+            "end": "08:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "08:30",
+            "end": "09:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "09:00",
+            "end": "09:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "09:30",
+            "end": "10:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "10:00",
+            "end": "10:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "10:30",
+            "end": "11:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "11:00",
+            "end": "11:30",
+            "rate_aud_per_kwh": 0.17099999999999999
+          },
+          {
+            "start": "11:30",
+            "end": "12:00",
+            "rate_aud_per_kwh": 0.17099999999999999
+          }
+        ]
+      },
+      "jobs": [
+        {
+          "id": "indexing",
+          "release_iso": "2026-03-23T12:00:00+10:00",
+          "deadline_iso": "2026-03-23T16:00:00+10:00",
+          "required_gpu_hours": 7.5,
+          "max_parallel_gpu": 3.0
+        }
+      ]
+    },
+    "plans": {
+      "minimum_cost": {
+        "status": "feasible",
+        "solver": "CVXPY / HiGHS",
+        "forecast_bill_aud": 33.41625,
+        "observed_replay_bill_aud": null,
+        "verification": {
+          "verdict": "PASS",
+          "per_job": {
+            "indexing": {
+              "done_gpu_hours": 7.5,
+              "required_gpu_hours": 7.5,
+              "window_hours": 4.0
+            }
+          },
+          "summary": {
+            "total_gpu_hours": 7.5,
+            "total_grid_energy_kwh": 184.21875,
+            "total_cost_currency": 33.41625,
+            "budget_headroom_currency": null
+          }
+        },
+        "schedule": [
+          {
+            "interval_index": 0,
+            "start_iso": "2026-03-23T12:00:00+10:00",
+            "end_iso": "2026-03-23T12:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 0.0
+            },
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.38,
+            "cost_currency": 1.425
+          },
+          {
+            "interval_index": 1,
+            "start_iso": "2026-03-23T12:30:00+10:00",
+            "end_iso": "2026-03-23T13:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 0.0
+            },
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.38,
+            "cost_currency": 1.425
+          },
+          {
+            "interval_index": 2,
+            "start_iso": "2026-03-23T13:00:00+10:00",
+            "end_iso": "2026-03-23T13:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 0.0
+            },
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.38,
+            "cost_currency": 1.425
+          },
+          {
+            "interval_index": 3,
+            "start_iso": "2026-03-23T13:30:00+10:00",
+            "end_iso": "2026-03-23T14:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.38,
+            "cost_currency": 1.745625
+          },
+          {
+            "interval_index": 4,
+            "start_iso": "2026-03-23T14:00:00+10:00",
+            "end_iso": "2026-03-23T14:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.095,
+            "cost_currency": 0.43640625
+          },
+          {
+            "interval_index": 5,
+            "start_iso": "2026-03-23T14:30:00+10:00",
+            "end_iso": "2026-03-23T15:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.095,
+            "cost_currency": 0.43640625
+          },
+          {
+            "interval_index": 6,
+            "start_iso": "2026-03-23T15:00:00+10:00",
+            "end_iso": "2026-03-23T15:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.095,
+            "cost_currency": 0.43640625
+          },
+          {
+            "interval_index": 7,
+            "start_iso": "2026-03-23T15:30:00+10:00",
+            "end_iso": "2026-03-23T16:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.095,
+            "cost_currency": 0.43640625
+          },
+          {
+            "interval_index": 8,
+            "start_iso": "2026-03-23T16:00:00+10:00",
+            "end_iso": "2026-03-23T16:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 9,
+            "start_iso": "2026-03-23T16:30:00+10:00",
+            "end_iso": "2026-03-23T17:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 10,
+            "start_iso": "2026-03-23T17:00:00+10:00",
+            "end_iso": "2026-03-23T17:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 11,
+            "start_iso": "2026-03-23T17:30:00+10:00",
+            "end_iso": "2026-03-23T18:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 12,
+            "start_iso": "2026-03-23T18:00:00+10:00",
+            "end_iso": "2026-03-23T18:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 13,
+            "start_iso": "2026-03-23T18:30:00+10:00",
+            "end_iso": "2026-03-23T19:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 14,
+            "start_iso": "2026-03-23T19:00:00+10:00",
+            "end_iso": "2026-03-23T19:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 15,
+            "start_iso": "2026-03-23T19:30:00+10:00",
+            "end_iso": "2026-03-23T20:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 16,
+            "start_iso": "2026-03-23T20:00:00+10:00",
+            "end_iso": "2026-03-23T20:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 17,
+            "start_iso": "2026-03-23T20:30:00+10:00",
+            "end_iso": "2026-03-23T21:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 18,
+            "start_iso": "2026-03-23T21:00:00+10:00",
+            "end_iso": "2026-03-23T21:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 19,
+            "start_iso": "2026-03-23T21:30:00+10:00",
+            "end_iso": "2026-03-23T22:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 20,
+            "start_iso": "2026-03-23T22:00:00+10:00",
+            "end_iso": "2026-03-23T22:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 21,
+            "start_iso": "2026-03-23T22:30:00+10:00",
+            "end_iso": "2026-03-23T23:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 22,
+            "start_iso": "2026-03-23T23:00:00+10:00",
+            "end_iso": "2026-03-23T23:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 23,
+            "start_iso": "2026-03-23T23:30:00+10:00",
+            "end_iso": "2026-03-24T00:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 24,
+            "start_iso": "2026-03-24T00:00:00+10:00",
+            "end_iso": "2026-03-24T00:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 25,
+            "start_iso": "2026-03-24T00:30:00+10:00",
+            "end_iso": "2026-03-24T01:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 26,
+            "start_iso": "2026-03-24T01:00:00+10:00",
+            "end_iso": "2026-03-24T01:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 27,
+            "start_iso": "2026-03-24T01:30:00+10:00",
+            "end_iso": "2026-03-24T02:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 28,
+            "start_iso": "2026-03-24T02:00:00+10:00",
+            "end_iso": "2026-03-24T02:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 29,
+            "start_iso": "2026-03-24T02:30:00+10:00",
+            "end_iso": "2026-03-24T03:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 30,
+            "start_iso": "2026-03-24T03:00:00+10:00",
+            "end_iso": "2026-03-24T03:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 31,
+            "start_iso": "2026-03-24T03:30:00+10:00",
+            "end_iso": "2026-03-24T04:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 32,
+            "start_iso": "2026-03-24T04:00:00+10:00",
+            "end_iso": "2026-03-24T04:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 33,
+            "start_iso": "2026-03-24T04:30:00+10:00",
+            "end_iso": "2026-03-24T05:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 34,
+            "start_iso": "2026-03-24T05:00:00+10:00",
+            "end_iso": "2026-03-24T05:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 35,
+            "start_iso": "2026-03-24T05:30:00+10:00",
+            "end_iso": "2026-03-24T06:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 36,
+            "start_iso": "2026-03-24T06:00:00+10:00",
+            "end_iso": "2026-03-24T06:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 37,
+            "start_iso": "2026-03-24T06:30:00+10:00",
+            "end_iso": "2026-03-24T07:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 38,
+            "start_iso": "2026-03-24T07:00:00+10:00",
+            "end_iso": "2026-03-24T07:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 39,
+            "start_iso": "2026-03-24T07:30:00+10:00",
+            "end_iso": "2026-03-24T08:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 40,
+            "start_iso": "2026-03-24T08:00:00+10:00",
+            "end_iso": "2026-03-24T08:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 41,
+            "start_iso": "2026-03-24T08:30:00+10:00",
+            "end_iso": "2026-03-24T09:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 42,
+            "start_iso": "2026-03-24T09:00:00+10:00",
+            "end_iso": "2026-03-24T09:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 43,
+            "start_iso": "2026-03-24T09:30:00+10:00",
+            "end_iso": "2026-03-24T10:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 44,
+            "start_iso": "2026-03-24T10:00:00+10:00",
+            "end_iso": "2026-03-24T10:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 45,
+            "start_iso": "2026-03-24T10:30:00+10:00",
+            "end_iso": "2026-03-24T11:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 46,
+            "start_iso": "2026-03-24T11:00:00+10:00",
+            "end_iso": "2026-03-24T11:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 47,
+            "start_iso": "2026-03-24T11:30:00+10:00",
+            "end_iso": "2026-03-24T12:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          }
+        ]
+      },
+      "start_early": {
+        "status": "feasible",
+        "solver": "greedy (work-conserving, tie=earliest deadline then job id)",
+        "forecast_bill_aud": 34.13765625,
+        "observed_replay_bill_aud": null,
+        "verification": {
+          "verdict": "PASS",
+          "per_job": {
+            "indexing": {
+              "done_gpu_hours": 7.5,
+              "required_gpu_hours": 7.5,
+              "window_hours": 4.0
+            }
+          },
+          "summary": {
+            "total_gpu_hours": 7.5,
+            "total_grid_energy_kwh": 184.21875,
+            "total_cost_currency": 34.13765625,
+            "budget_headroom_currency": null
+          }
+        },
+        "schedule": [
+          {
+            "interval_index": 0,
+            "start_iso": "2026-03-23T12:00:00+10:00",
+            "end_iso": "2026-03-23T12:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.38,
+            "cost_currency": 1.745625
+          },
+          {
+            "interval_index": 1,
+            "start_iso": "2026-03-23T12:30:00+10:00",
+            "end_iso": "2026-03-23T13:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.38,
+            "cost_currency": 1.745625
+          },
+          {
+            "interval_index": 2,
+            "start_iso": "2026-03-23T13:00:00+10:00",
+            "end_iso": "2026-03-23T13:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.38,
+            "cost_currency": 1.745625
+          },
+          {
+            "interval_index": 3,
+            "start_iso": "2026-03-23T13:30:00+10:00",
+            "end_iso": "2026-03-23T14:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.38,
+            "cost_currency": 1.745625
+          },
+          {
+            "interval_index": 4,
+            "start_iso": "2026-03-23T14:00:00+10:00",
+            "end_iso": "2026-03-23T14:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {
+              "indexing": 3.0
+            },
+            "total_allocation_gpu": 3.0,
+            "it_power_kw": 7.35,
+            "grid_power_kw": 9.1875,
+            "grid_energy_kwh": 4.59375,
+            "price_currency_per_kwh": 0.095,
+            "cost_currency": 0.43640625
+          },
+          {
+            "interval_index": 5,
+            "start_iso": "2026-03-23T14:30:00+10:00",
+            "end_iso": "2026-03-23T15:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.095,
+            "cost_currency": 0.35625
+          },
+          {
+            "interval_index": 6,
+            "start_iso": "2026-03-23T15:00:00+10:00",
+            "end_iso": "2026-03-23T15:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.095,
+            "cost_currency": 0.35625
+          },
+          {
+            "interval_index": 7,
+            "start_iso": "2026-03-23T15:30:00+10:00",
+            "end_iso": "2026-03-23T16:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.095,
+            "cost_currency": 0.35625
+          },
+          {
+            "interval_index": 8,
+            "start_iso": "2026-03-23T16:00:00+10:00",
+            "end_iso": "2026-03-23T16:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 9,
+            "start_iso": "2026-03-23T16:30:00+10:00",
+            "end_iso": "2026-03-23T17:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 10,
+            "start_iso": "2026-03-23T17:00:00+10:00",
+            "end_iso": "2026-03-23T17:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 11,
+            "start_iso": "2026-03-23T17:30:00+10:00",
+            "end_iso": "2026-03-23T18:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 12,
+            "start_iso": "2026-03-23T18:00:00+10:00",
+            "end_iso": "2026-03-23T18:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 13,
+            "start_iso": "2026-03-23T18:30:00+10:00",
+            "end_iso": "2026-03-23T19:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 14,
+            "start_iso": "2026-03-23T19:00:00+10:00",
+            "end_iso": "2026-03-23T19:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 15,
+            "start_iso": "2026-03-23T19:30:00+10:00",
+            "end_iso": "2026-03-23T20:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 16,
+            "start_iso": "2026-03-23T20:00:00+10:00",
+            "end_iso": "2026-03-23T20:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 17,
+            "start_iso": "2026-03-23T20:30:00+10:00",
+            "end_iso": "2026-03-23T21:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 18,
+            "start_iso": "2026-03-23T21:00:00+10:00",
+            "end_iso": "2026-03-23T21:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 19,
+            "start_iso": "2026-03-23T21:30:00+10:00",
+            "end_iso": "2026-03-23T22:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 20,
+            "start_iso": "2026-03-23T22:00:00+10:00",
+            "end_iso": "2026-03-23T22:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 21,
+            "start_iso": "2026-03-23T22:30:00+10:00",
+            "end_iso": "2026-03-23T23:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 22,
+            "start_iso": "2026-03-23T23:00:00+10:00",
+            "end_iso": "2026-03-23T23:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 23,
+            "start_iso": "2026-03-23T23:30:00+10:00",
+            "end_iso": "2026-03-24T00:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 24,
+            "start_iso": "2026-03-24T00:00:00+10:00",
+            "end_iso": "2026-03-24T00:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 25,
+            "start_iso": "2026-03-24T00:30:00+10:00",
+            "end_iso": "2026-03-24T01:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 26,
+            "start_iso": "2026-03-24T01:00:00+10:00",
+            "end_iso": "2026-03-24T01:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 27,
+            "start_iso": "2026-03-24T01:30:00+10:00",
+            "end_iso": "2026-03-24T02:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 28,
+            "start_iso": "2026-03-24T02:00:00+10:00",
+            "end_iso": "2026-03-24T02:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 29,
+            "start_iso": "2026-03-24T02:30:00+10:00",
+            "end_iso": "2026-03-24T03:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 30,
+            "start_iso": "2026-03-24T03:00:00+10:00",
+            "end_iso": "2026-03-24T03:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 31,
+            "start_iso": "2026-03-24T03:30:00+10:00",
+            "end_iso": "2026-03-24T04:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 32,
+            "start_iso": "2026-03-24T04:00:00+10:00",
+            "end_iso": "2026-03-24T04:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 33,
+            "start_iso": "2026-03-24T04:30:00+10:00",
+            "end_iso": "2026-03-24T05:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 34,
+            "start_iso": "2026-03-24T05:00:00+10:00",
+            "end_iso": "2026-03-24T05:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 35,
+            "start_iso": "2026-03-24T05:30:00+10:00",
+            "end_iso": "2026-03-24T06:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 36,
+            "start_iso": "2026-03-24T06:00:00+10:00",
+            "end_iso": "2026-03-24T06:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 37,
+            "start_iso": "2026-03-24T06:30:00+10:00",
+            "end_iso": "2026-03-24T07:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 38,
+            "start_iso": "2026-03-24T07:00:00+10:00",
+            "end_iso": "2026-03-24T07:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 39,
+            "start_iso": "2026-03-24T07:30:00+10:00",
+            "end_iso": "2026-03-24T08:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 40,
+            "start_iso": "2026-03-24T08:00:00+10:00",
+            "end_iso": "2026-03-24T08:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 41,
+            "start_iso": "2026-03-24T08:30:00+10:00",
+            "end_iso": "2026-03-24T09:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 42,
+            "start_iso": "2026-03-24T09:00:00+10:00",
+            "end_iso": "2026-03-24T09:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 43,
+            "start_iso": "2026-03-24T09:30:00+10:00",
+            "end_iso": "2026-03-24T10:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 44,
+            "start_iso": "2026-03-24T10:00:00+10:00",
+            "end_iso": "2026-03-24T10:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 45,
+            "start_iso": "2026-03-24T10:30:00+10:00",
+            "end_iso": "2026-03-24T11:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 46,
+            "start_iso": "2026-03-24T11:00:00+10:00",
+            "end_iso": "2026-03-24T11:30:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          },
+          {
+            "interval_index": 47,
+            "start_iso": "2026-03-24T11:30:00+10:00",
+            "end_iso": "2026-03-24T12:00:00+10:00",
+            "interval_hours": 0.5,
+            "allocations_gpu": {},
+            "total_allocation_gpu": 0.0,
+            "it_power_kw": 6.0,
+            "grid_power_kw": 7.5,
+            "grid_energy_kwh": 3.75,
+            "price_currency_per_kwh": 0.17099999999999999,
+            "cost_currency": 0.64125
+          }
+        ]
+      }
+    },
+    "replay_saving_aud": null
+  },
+  "comparison": {
+    "price_basis": "candidate forecast retail rates for both frozen LP allocations",
+    "original_schedule_aud": 34.13765625,
+    "replanned_schedule_aud": 33.41625,
+    "forecast_cost_reduction_aud": 0.72140625,
+    "original_repricing_check": "PASS"
+  },
+  "lp_formulation": {
+    "schema": "gpu-electricity.lp-formulation.v1",
+    "forecast_export_id": "synthetic-march-replan-candidate",
+    "forecast_origin": "2026-03-23T12:00:00+10:00",
+    "request_inputs": {
+      "site": {
+        "it_base_load_kw": 6,
+        "incremental_kw_per_gpu": 0.45,
+        "pue": 1.25,
+        "flex_compute_capacity_gpu": 8,
+        "grid_power_cap_kw": 11
+      },
+      "jobs": [
+        {
+          "id": "indexing",
+          "release_iso": "2026-03-23T12:00:00+10:00",
+          "deadline_iso": "2026-03-23T16:00:00+10:00",
+          "required_gpu_hours": 7.5,
+          "max_parallel_gpu": 3
+        }
+      ],
+      "tariff": {
+        "kind": "linked",
+        "multiplier": 1.9,
+        "floor_aud_per_kwh": 0.001
+      }
+    },
+    "model": {
+      "variable": "x[j,t], continuous nonnegative average active GPUs in each job and slot",
+      "objective": "Minimise forecast electricity cost in AUD",
+      "objective_expression": "min sum_t rate[t] * hours[t] * PUE * (base_it_kw + incremental_kw_per_gpu * sum_j x[j,t])",
+      "objective_terms": [
+        {
+          "slot_start": "2026-03-23T12:00:00+10:00",
+          "slot_end": "2026-03-23T12:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.38,
+          "constant_aud": 1.4249999999999998,
+          "coefficient_aud_per_active_gpu": 0.106875
+        },
+        {
+          "slot_start": "2026-03-23T12:30:00+10:00",
+          "slot_end": "2026-03-23T13:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.38,
+          "constant_aud": 1.4249999999999998,
+          "coefficient_aud_per_active_gpu": 0.106875
+        },
+        {
+          "slot_start": "2026-03-23T13:00:00+10:00",
+          "slot_end": "2026-03-23T13:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.38,
+          "constant_aud": 1.4249999999999998,
+          "coefficient_aud_per_active_gpu": 0.106875
+        },
+        {
+          "slot_start": "2026-03-23T13:30:00+10:00",
+          "slot_end": "2026-03-23T14:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.38,
+          "constant_aud": 1.4249999999999998,
+          "coefficient_aud_per_active_gpu": 0.106875
+        },
+        {
+          "slot_start": "2026-03-23T14:00:00+10:00",
+          "slot_end": "2026-03-23T14:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.095,
+          "constant_aud": 0.35624999999999996,
+          "coefficient_aud_per_active_gpu": 0.02671875
+        },
+        {
+          "slot_start": "2026-03-23T14:30:00+10:00",
+          "slot_end": "2026-03-23T15:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.095,
+          "constant_aud": 0.35624999999999996,
+          "coefficient_aud_per_active_gpu": 0.02671875
+        },
+        {
+          "slot_start": "2026-03-23T15:00:00+10:00",
+          "slot_end": "2026-03-23T15:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.095,
+          "constant_aud": 0.35624999999999996,
+          "coefficient_aud_per_active_gpu": 0.02671875
+        },
+        {
+          "slot_start": "2026-03-23T15:30:00+10:00",
+          "slot_end": "2026-03-23T16:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.095,
+          "constant_aud": 0.35624999999999996,
+          "coefficient_aud_per_active_gpu": 0.02671875
+        },
+        {
+          "slot_start": "2026-03-23T16:00:00+10:00",
+          "slot_end": "2026-03-23T16:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T16:30:00+10:00",
+          "slot_end": "2026-03-23T17:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T17:00:00+10:00",
+          "slot_end": "2026-03-23T17:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T17:30:00+10:00",
+          "slot_end": "2026-03-23T18:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T18:00:00+10:00",
+          "slot_end": "2026-03-23T18:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T18:30:00+10:00",
+          "slot_end": "2026-03-23T19:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T19:00:00+10:00",
+          "slot_end": "2026-03-23T19:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T19:30:00+10:00",
+          "slot_end": "2026-03-23T20:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T20:00:00+10:00",
+          "slot_end": "2026-03-23T20:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T20:30:00+10:00",
+          "slot_end": "2026-03-23T21:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T21:00:00+10:00",
+          "slot_end": "2026-03-23T21:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T21:30:00+10:00",
+          "slot_end": "2026-03-23T22:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T22:00:00+10:00",
+          "slot_end": "2026-03-23T22:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T22:30:00+10:00",
+          "slot_end": "2026-03-23T23:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T23:00:00+10:00",
+          "slot_end": "2026-03-23T23:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-23T23:30:00+10:00",
+          "slot_end": "2026-03-24T00:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T00:00:00+10:00",
+          "slot_end": "2026-03-24T00:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T00:30:00+10:00",
+          "slot_end": "2026-03-24T01:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T01:00:00+10:00",
+          "slot_end": "2026-03-24T01:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T01:30:00+10:00",
+          "slot_end": "2026-03-24T02:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T02:00:00+10:00",
+          "slot_end": "2026-03-24T02:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T02:30:00+10:00",
+          "slot_end": "2026-03-24T03:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T03:00:00+10:00",
+          "slot_end": "2026-03-24T03:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T03:30:00+10:00",
+          "slot_end": "2026-03-24T04:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T04:00:00+10:00",
+          "slot_end": "2026-03-24T04:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T04:30:00+10:00",
+          "slot_end": "2026-03-24T05:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T05:00:00+10:00",
+          "slot_end": "2026-03-24T05:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T05:30:00+10:00",
+          "slot_end": "2026-03-24T06:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T06:00:00+10:00",
+          "slot_end": "2026-03-24T06:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T06:30:00+10:00",
+          "slot_end": "2026-03-24T07:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T07:00:00+10:00",
+          "slot_end": "2026-03-24T07:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T07:30:00+10:00",
+          "slot_end": "2026-03-24T08:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T08:00:00+10:00",
+          "slot_end": "2026-03-24T08:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T08:30:00+10:00",
+          "slot_end": "2026-03-24T09:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T09:00:00+10:00",
+          "slot_end": "2026-03-24T09:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T09:30:00+10:00",
+          "slot_end": "2026-03-24T10:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T10:00:00+10:00",
+          "slot_end": "2026-03-24T10:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T10:30:00+10:00",
+          "slot_end": "2026-03-24T11:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T11:00:00+10:00",
+          "slot_end": "2026-03-24T11:30:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        },
+        {
+          "slot_start": "2026-03-24T11:30:00+10:00",
+          "slot_end": "2026-03-24T12:00:00+10:00",
+          "slot_hours": 0.5,
+          "rate_aud_per_kwh": 0.17099999999999999,
+          "constant_aud": 0.64125,
+          "coefficient_aud_per_active_gpu": 0.04809375
+        }
+      ],
+      "subject_to": [
+        "sum_t hours[t] * x[j,t] = required_gpu_hours[j] for every job",
+        "x[j,t] = 0 outside the job release-deadline window",
+        "0 <= x[j,t] <= max_parallel_gpu[j] within the job window",
+        "sum_j x[j,t] <= site_gpu_capacity in every slot",
+        "PUE * (base_it_kw + incremental_kw_per_gpu * sum_j x[j,t]) <= grid_power_cap_kw in every slot"
+      ],
+      "site": {
+        "it_base_load_kw": 6.0,
+        "incremental_kw_per_gpu": 0.45,
+        "pue": 1.25,
+        "flex_compute_capacity_gpu": 8.0,
+        "grid_power_cap_kw": 11.0
+      },
+      "jobs": [
+        {
+          "id": "indexing",
+          "release_iso": "2026-03-23T12:00:00+10:00",
+          "deadline_iso": "2026-03-23T16:00:00+10:00",
+          "required_gpu_hours": 7.5,
+          "max_parallel_gpu": 3.0
+        }
+      ],
+      "tariff": "dynamic"
+    }
+  },
+  "input_sha256": {
+    "review": "e1e115af6a945ea6a1fe1ea92b043d69ffed371a26c3b577c332f7e5c430f0a0",
+    "current": "b1acf2d3b07bba7bc884b5a3e0175102f222473d47d26ad0b2737cfc18121ce9",
+    "candidate": "f267cca92de24dca2c54fa457be43ce75ea7230216ae6ce24fff270af7295240",
+    "request": "7443ba0259cd0f97bf881e83d62d58ffa4599e513d6e2f955ce22c5826f1f0b5",
+    "formulation": "67b59b63564768e6fde2dee3519554d1f337a966f2c4976e1b72177ddcc4839b"
+  }
+}

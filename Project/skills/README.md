@@ -1,5 +1,40 @@
 # Reusable JiuwenSwarm skills for electricity planning
 
+## Project news to a formulated LP
+
+The News Agent reads the project profile, looks at official AEMO sources and rates an event against the actual remaining job windows and tariff. It saves the relevant source, time, severity, affected inputs and recommended action. The LP Agent reads that handoff and the confirmed workload. It saves the objective coefficients and constraints before solving. Both frozen plans are then checked and evaluated at the same candidate rates.
+
+The [NSW1 project profile](monitor-nsw-electricity/references/nsw1-project.json) defines sources, affected inputs and rules. The reviewed items use low, medium, high and critical severity. High pricing evidence can recommend a forecast review when it applies to a floating tariff and remaining work. A relevant warning with uncertain timing asks for verification. Critical is reserved for a configured primary source which can confirm a project capacity or deadline change. The bundled NSW1 market notices do not establish site limits.
+
+From Project, run the three steps with a fresh output directory.
+
+~~~sh
+RUN=../runs/news-lp-example
+EXAMPLE=skills/formulate-gpu-scheduling/references/market-replan
+.venv/bin/python -m agent_tools.news --list-sources
+.venv/bin/python -m agent_tools.news \
+  --snapshot skills/monitor-nsw-electricity/references/snapshot-2026-03-23.json \
+  --as-of 2026-03-23T11:50:00+10:00 \
+  --request "$EXAMPLE/remaining-work.json" --output "$RUN/news.json"
+.venv/bin/python -m agent_tools.lp --formulate-only \
+  --request "$EXAMPLE/remaining-work.json" --forecast "$EXAMPLE/forecast-candidate.json" \
+  --output "$RUN/formulation.json"
+.venv/bin/python -m agent_tools.replan \
+  --market-review "$RUN/news.json" --formulation "$RUN/formulation.json" \
+  --decision-at 2026-03-23T11:55:00+10:00 \
+  --current-forecast "$EXAMPLE/forecast-current.json" \
+  --candidate-forecast "$EXAMPLE/forecast-candidate.json" \
+  --request "$EXAMPLE/remaining-work.json" --output "$RUN/replan.json"
+~~~
+
+The news output rates AEMO notice 135948 high for the example’s wholesale-linked tariff and 12:00–16:00 job window. Replaying the source at 11:40 excludes the later notice. The LP output states the continuous job × slot variable, the cost coefficients and the workload, time window, GPU and power limits. Both schedules deliver 6 GPU-hours and pass verification. They cost A$34.0575 and A$33.095625 at the same synthetic candidate rates. The notice is historical and the forecast paths, tariff and workload are simulated.
+
+For a changed-input run, use [the 7.5 GPU-hour request](../../Evidence/news-lp-fresh/request.json) in all three commands and pick a fresh output directory. Both plans pass and the candidate-rate budgets are A$34.13765625 and A$33.41625. The [fresh-run summary](../../Evidence/news-lp-fresh/summary.json) records the inputs and checks.
+
+For current news, use `python -m agent_tools.news --live --request CONFIRMED.json --output NEW_REVIEW.json` with real remaining job windows. It reads the recent AEMO notice files and NSW1 Dispatch, and reports coverage per source. The optional weather and Pre-dispatch sources are listed for the agent to consult as needed. A current comparison also requires both independently supplied forecast issues and confirmed remaining work. The notice search and review run on demand.
+
+Use the [WorkSwarm prompt](SWARM-PROMPT.md) to run the two roles.
+
 These two regular Skills work separately. The LP Skill takes a user-confirmed site and workload and returns an independently checked CVXPY schedule. The market Skill reviews timestamped NSW1 prices and source items before suggesting a forecast refresh. Use the market result as information for a future workload request when needed. Both are callable from the terminal or as tools in [openJiuwen JiuwenSwarm](https://github.com/openJiuwen-ai/jiuwenswarm).
 
 The [same-window example](#market-alert-to-checked-replan) connects the two Skills through a saved market review and compares the current LP plan with a plan based on a new forecast. The [coursework mapping](#how-the-lp-uses-ieda-4000h) explains the model and points to the solver and checker code.
