@@ -7,7 +7,7 @@ from . import aemo_news, lp, market, news, replan
 
 
 SKILLS = Path(__file__).resolve().parents[1] / 'skills'
-FORECASTS = SKILLS / 'formulate-gpu-scheduling' / 'references' / 'market-replan'
+FORECASTS = SKILLS / 'formulate-gpu-scheduling' / 'references'
 
 
 def load(path):

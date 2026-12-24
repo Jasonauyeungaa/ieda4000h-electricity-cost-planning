@@ -8,7 +8,7 @@ from . import market, replan
 
 
 SKILLS = Path(__file__).resolve().parents[1] / 'skills'
-EXAMPLE = SKILLS / 'formulate-gpu-scheduling' / 'references' / 'market-replan'
+EXAMPLE = SKILLS / 'formulate-gpu-scheduling' / 'references'
 
 
 def read(path):

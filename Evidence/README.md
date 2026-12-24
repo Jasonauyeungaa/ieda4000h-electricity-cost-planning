@@ -1,9 +1,0 @@
-# WorkSwarm execution and Skill reuse
-
-- [22 October historical demonstration](01_swarm_2026-10-22.json). The WorkSwarm auditor recalculated both bills from the saved observed prices and allocations. The CVXPY rerun reproduced the A$0.281099 difference.
-- [3 December WorkSwarm Cluster run](workswarm-news-lp). The News Agent used the NSW1 source list and archived market snapshot. It rated notice 135948 high because it affected the price forecast for the confirmed window and tariff. The LP Agent received the saved review, wrote the [candidate formulation](workswarm-news-lp/formulation.json) and ran the [checked replan](workswarm-news-lp/replan.json). Both plans delivered 6 GPU-hours and passed.
-- [Live AEMO source check](aemo-live-source-check.json). The live reader checked 56 notice files and 4 Dispatch observations. It returned medium severity and recommended verifying affected inputs.
-- [Fresh reuse of v0.2.0](news-lp-fresh/summary.json). I ran the complete workflow in a clean extraction with a changed workload of 7.5 GPU-hours. Both plans passed. The original and new allocations cost A$34.13765625 and A$33.41625 at the same synthetic candidate rates. Use the [saved request](news-lp-fresh/request.json) with the [three-step example](../Project/skills/README.md#project-news-to-a-formulated-lp).
-- [Fresh 15 October comparison Skill case](fresh-skill-run.json). This is a second clean-copy reuse case with 37.5 GPU-hours, using the regular comparison Skill. It records the invocation, input hash and checked observed-price bills.
-
-The v0.2.0 Team Skill passed the structural validator. The two roles in the Cluster run loaded the regular project Skills and used the project tools. The initial Cluster run with the market-only handoff remains in [workswarm-2026-12-03](workswarm-2026-12-03). AEMO authored the historical market observations and notice. The compared forecast paths, site, tariffs and GPU work are synthetic.

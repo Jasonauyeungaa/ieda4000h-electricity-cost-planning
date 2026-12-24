@@ -1,4 +1,4 @@
-# Run the 4000H market-to-LP workflow in WorkSwarm
+# Run the market-to-LP workflow in WorkSwarm
 
 In **Skills → Import Local Skill**, import and enable `formulate-gpu-scheduling` and `monitor-nsw-electricity` from the extracted project's `Project/skills`. Use **Cluster** to demonstrate the two roles and their handoff. A single Agent can execute the same reusable Skills in sequence.
 
