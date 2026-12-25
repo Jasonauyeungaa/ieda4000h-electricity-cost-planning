@@ -1,6 +1,6 @@
 # Run the market-to-LP workflow in WorkSwarm
 
-In **Skills → Import Local Skill**, import and enable `formulate-gpu-scheduling` and `monitor-nsw-electricity` from the extracted project's `Project/skills`. Use **Cluster** to demonstrate the two roles and their handoff. A single Agent can execute the same reusable Skills in sequence.
+For a single Agent in WorkSwarm 0.2.10, import each Skill ZIP under **Skills → My Skills → Create → Upload Skill**. Select **Import** and enable both. Use the [March question](../../README.md#run-both-together) for the normal demo. The optional two-role prompt below is for the original Cluster workflow.
 
 Give WorkSwarm the absolute path to the extracted `Project` directory and a new output directory. Then use this prompt.
 

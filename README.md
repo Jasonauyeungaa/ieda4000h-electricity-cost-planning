@@ -8,14 +8,14 @@ On 23 March 2026, AEMO notice 135948 announced a suspension of the NSW spot mark
 
 ## Try it in WorkSwarm
 
-1. Extract **GPU-Skills-v0.2.2.zip**. Use [JiuwenSwarm Desktop](https://github.com/openJiuwen-ai/jiuwenswarm/blob/develop/docs/en/Skills.md) with a configured model and terminal access. The model provider may charge for chat. The archived calculations run locally with no model key or market data subscription.
-2. Open **Skills → Import Local Skill**. Select one folder below, with `SKILL.md` at its root. Enable it in **My Skills**. You can use either one on its own. To run both, repeat for the other folder.
+1. Extract **GPU-Skills-v0.2.2.zip**. Use [WorkSwarm 0.2.10](https://github.com/openJiuwen-ai/jiuwenswarm/releases/tag/v0.2.10) with a configured model and terminal access. The model provider may charge for chat. The archived calculations run locally with no model key or market data subscription.
+2. In **Skills → My Skills → Create → Upload Skill**, select `monitor-nsw-electricity.zip` or `formulate-gpu-scheduling.zip` and click **Import**. Check that the Skill is enabled. To use both, repeat for the other ZIP. If you only have the full project, zip the contents of each individual folder below with `SKILL.md` at the root. Keep the full project ZIP for setup and replay.
 3. The monitor only needs Python. For scheduling, follow [Python setup](#set-up-python-for-the-scheduler-and-full-replay) below. If asked, provide the full path to the extracted `Project` directory and its Python interpreter. On macOS or Linux, run `pwd` inside `Project` to get the path.
 4. Open **Tasks → New task → Agent**. Paste a question below. The March example needs no attachments. Read the result in chat. By default the Skills do not write files, change a running job or fetch live data.
 
 ### [NSW Electricity Monitor](Project/skills/monitor-nsw-electricity/SKILL.md)
 
-Import `Project/skills/monitor-nsw-electricity`. Check a dated NSW1 snapshot against the remaining GPU work and tariff. Find out which notices matter and whether a price review is justified. This is a one-time check.
+Source folder `Project/skills/monitor-nsw-electricity`. Check a dated NSW1 snapshot against the remaining GPU work and tariff. Find out which notices matter and whether a price review is justified. This is a one-time check.
 
 > In the March example, did any NSW electricity notice affect my GPU job at 11:50 am? Should I review my forecast?
 
@@ -23,11 +23,11 @@ Expect one matching notice, 135948, and a recommendation to review the forecast.
 
 ### [GPU Cost Scheduler](Project/skills/formulate-gpu-scheduling/SKILL.md)
 
-Import `Project/skills/formulate-gpu-scheduling`. Compare start times, deadlines and cost for a divisible, interruptible GPU workload. The opening question runs the example using a saved review. It should give the 2–4 pm plan and the simulated saving above.
+Source folder `Project/skills/formulate-gpu-scheduling`. Compare start times, deadlines and cost for a divisible, interruptible GPU workload. The opening question runs the example using a saved review. It should give the 2–4 pm plan and the simulated saving above.
 
 ### Run both together
 
-> Should I move my GPU job in the March example? Will it still finish by 4 pm? Run monitor-nsw-electricity first and pipe its review into formulate-gpu-scheduling. Use the offline example and save no files.
+> Should I move my GPU job in the March example? Will it still finish by 4 pm? Check the NSW notice first, then use that review to compare both schedules at the same rates.
 
 The agent selects the tools and passes the review to the scheduler. The monitor applies timing, market, tariff and job rules. A linear program chooses the schedule. A separate checker recalculates work, deadlines, capacity, grid power and cost. The agent should skip the comparison if the review is missing, stale or quiet. Only the user decides whether to move real work.
 
