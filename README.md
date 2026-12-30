@@ -17,7 +17,7 @@ and two synthetic forecasts.
 - [NSW Electricity Monitor](https://agentichub.openjiuwen.com/skills/54b1fc5a515a48e0be445101555b3e05?version=0.2.2) checks whether an NSW electricity notice affects the job and explains when to review the forecast.
 - [GPU Cost Scheduler](https://agentichub.openjiuwen.com/skills/3f9d9ea69416427aa6fefefb528feb20?version=0.2.2) compares the schedules and checks the deadline, available GPUs, power limit and cost.
 
-Install either Skill on its own or use both in WorkSwarm. The scheduler includes a saved review for the standalone example.
+Download either Skill from its Hub page. In WorkSwarm, go to **Skills → My Skills → Create → Upload Skill**, import the ZIP and enable the Skill. The scheduler includes a saved review, so you can try it on its own.
 
 [Setup and example prompts](https://github.com/Jasonauyeungaa/ieda4000h-electricity-cost-planning/blob/v0.2.2/README.md) · [Watch the demo](https://github.com/Jasonauyeungaa/ieda4000h-electricity-cost-planning/releases/download/v0.2.2/WorkSwarm-Demo-v0.2.2.mp4) · [Download v0.2.2 and the test results](https://github.com/Jasonauyeungaa/ieda4000h-electricity-cost-planning/releases/tag/v0.2.2)
 
@@ -78,7 +78,7 @@ From `Project`, use a fresh destination for each re-run.
 ## Attribution
 
 - [openJiuwen JiuwenSwarm / WorkSwarm](https://github.com/openJiuwen-ai/jiuwenswarm)
-- IEDA 4000H Homework 1 and Tutorial 1 supply the modelling pattern. The report references list the course methods I drew on for forecasting and scheduling comparisons.
+- IEDA 4000H Homework 1 and Tutorial 1 supply the modelling pattern. The report references list the course methods used for forecasting and scheduling comparisons.
 - WorkSwarm assisted with implementation and tool execution, Codex with integration and checking,
   and Gemma via Ollama with the optional notice study.
 - [Project code license](LICENSE). AEMO and third-party libraries retain their own terms.
