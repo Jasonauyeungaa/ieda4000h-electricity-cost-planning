@@ -8,7 +8,24 @@ The AEMO wholesale prices are historical observations. The workload, site, linke
 and electricity swap are simulation inputs. The market-to-LP example uses a historical AEMO notice
 and two synthetic forecasts.
 
+## Try the two Skills on Agentic Hub · v0.2.2
+
+> Should I move my GPU job in the March example? Will it still finish by 4 pm?
+
+**Yes. In the March simulation, moving three GPUs from noon–2 pm to 2–4 pm saves about A$0.96.** Both schedules use the same revised electricity rates. The later start leaves no time for a restart.
+
+- [NSW Electricity Monitor](https://agentichub.openjiuwen.com/skills/54b1fc5a515a48e0be445101555b3e05?version=0.2.2) checks whether an NSW electricity notice affects the job and explains when to review the forecast.
+- [GPU Cost Scheduler](https://agentichub.openjiuwen.com/skills/3f9d9ea69416427aa6fefefb528feb20?version=0.2.2) compares the schedules and checks the deadline, available GPUs, power limit and cost.
+
+Install either Skill on its own or use both in WorkSwarm. The scheduler includes a saved review for the standalone example.
+
+[Setup and example prompts](https://github.com/Jasonauyeungaa/ieda4000h-electricity-cost-planning/blob/v0.2.2/README.md) · [Watch the demo](https://github.com/Jasonauyeungaa/ieda4000h-electricity-cost-planning/releases/download/v0.2.2/WorkSwarm-Demo-v0.2.2.mp4) · [Download v0.2.2 and the test results](https://github.com/Jasonauyeungaa/ieda4000h-electricity-cost-planning/releases/tag/v0.2.2)
+
+![NSW Electricity Monitor and GPU Cost Scheduler, both v0.2.2, marked Published and Public on Agentic Hub](Evidence/Agentic-Hub-v0.2.2-Published.png)
+
 ## Run from Project
+
+The commands below use the original course project on this branch. For the two standalone Skills, follow the v0.2.2 setup linked above.
 
 Use Python 3.12. To reproduce the offline LP, study and agent examples, run:
 
@@ -30,6 +47,8 @@ and run `python run_case.py --day 2026-10-22 --scenario standard --hedge-strike 
 To open the workbench, run `python start_webapp.py` from `Project`.
 
 ## Reuse in WorkSwarm
+
+These examples document the original course workflow.
 
 - The [News Skill](Project/skills/monitor-nsw-electricity/SKILL.md) selects official NSW1 sources from a project profile. It checks the event's timing, affected inputs and severity against the confirmed workload.
 - The [LP Skill](Project/skills/formulate-gpu-scheduling/SKILL.md) saves the candidate objective and constraints, then solves and independently verifies the two schedules.
